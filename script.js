@@ -1,4 +1,4 @@
-// ===== LUXNICKER - PREMIUM NICK, SYMBOL & EMOJI TOOL =====
+// ===== NICKNED - PREMIUM NICK, SYMBOL & EMOJI TOOL =====
 
 // ===== BLOG FUNCTIONS =====
 function handleBlogReadMore(event, articleId) {
@@ -48,7 +48,7 @@ let nameInputValue = '';
 // ===== THEME SYSTEM =====
 function initializeTheme() {
     // Kaydedilen temayı yükle veya varsayılanı ayarla
-    const savedTheme = localStorage.getItem('luxNickerTheme');
+    const savedTheme = localStorage.getItem('Nick NedTheme');
     if (savedTheme === 'dark') {
         document.body.classList.add('dark-theme');
         document.body.classList.remove('light-theme');
@@ -66,12 +66,12 @@ function setTheme(theme) {
     if (theme === 'dark') {
         body.classList.remove('light-theme');
         body.classList.add('dark-theme');
-        localStorage.setItem('luxNickerTheme', 'dark');
+        localStorage.setItem('Nick NedTheme', 'dark');
         updateThemeSlider('dark');
     } else {
         body.classList.remove('dark-theme');
         body.classList.add('light-theme');
-        localStorage.setItem('luxNickerTheme', 'light');
+        localStorage.setItem('Nick NedTheme', 'light');
         updateThemeSlider('light');
     }
 }
@@ -79,7 +79,9 @@ function setTheme(theme) {
 function updateThemeSlider(activeTheme) {
     const darkBtn = document.getElementById('themeDark');
     const lightBtn = document.getElementById('themeLight');
-    
+
+    if (!darkBtn || !lightBtn) return;
+
     if (activeTheme === 'dark') {
         darkBtn.classList.add('active');
         lightBtn.classList.remove('active');
@@ -95,7 +97,7 @@ let usageCount = 2843; // Başlangıç değeri
 // Sayaç sistemini başlat
 function initializeCounter() {
     // localStorage'dan önceki değeri oku
-    const savedCount = localStorage.getItem('luxNickerUsageCount');
+    const savedCount = localStorage.getItem('Nick NedUsageCount');
     if (savedCount) {
         usageCount = parseInt(savedCount);
     }
@@ -109,7 +111,7 @@ function updateCounterDisplay() {
         counterElement.textContent = usageCount.toLocaleString('tr-TR');
     }
     // localStorage'a kaydet
-    localStorage.setItem('luxNickerUsageCount', usageCount.toString());
+    localStorage.setItem('Nick NedUsageCount', usageCount.toString());
 }
 
 // Sayaç artır
@@ -171,14 +173,27 @@ function setupThemeToggle() {
 }
 
 // ===== TURKISH CHARACTER NORMALIZATION =====
+// Noktalı/aksanlı harfler stil haritasında olmadığı için
+// düz kalıyordu — hepsi önce ASCII tabanlı hale getirilir.
 const turkishCharMap = {
-    // 'ı' ve 'İ' korunacak - Unicode'de karşılıkları var
+    'ı': 'i', 'İ': 'I',
     'ş': 's', 'Ş': 'S',
     'ğ': 'g', 'Ğ': 'G',
     'ç': 'c', 'Ç': 'C',
     'ö': 'o', 'Ö': 'O',
-    'ü': 'u', 'Ü': 'U'
+    'ü': 'u', 'Ü': 'U',
+    'â': 'a', 'Â': 'A',
+    'î': 'i', 'Î': 'I',
+    'û': 'u', 'Û': 'U'
 };
+
+function normalizeForStyle(char) {
+    const mapped = turkishCharMap[char];
+    if (mapped) return mapped;
+    // Diğer aksanlı harfler (é→e, ñ→n, à→a...) için aksanları sıyır
+    const stripped = char.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return stripped || char;
+}
 
 // ===== UNICODE TEXT STYLES DATABASE =====
 const styles = {
@@ -989,6 +1004,8 @@ function initializeApp() {
     setupFooterLinks(); // Footer linklerini ayarla
     initializeTheme(); // Tema başlat
     setupThemeToggle(); // Tema butonunu ayarla
+    setupShareButton(); // Mobil menü paylaş butonu
+    setupStyleFilter(); // Stil kategori filtreleri
     
     // Hash kontrolü - #blog varsa blog sekmesini aç
     // Not: Bazı durumlarda hash farklı formatta gelebilir (trim/case vs),
@@ -1000,7 +1017,7 @@ function initializeApp() {
         const blogButton = document.querySelector('[data-tab="blog"]');
         if (blogButton) {
             // Tüm butonlardan ln-active kaldır
-            document.querySelectorAll('.ln-tab-btn').forEach(btn => {
+            document.querySelectorAll('.ln-tab-btn, .ln-mobile-menu-item').forEach(btn => {
                 btn.classList.remove('ln-active');
             });
             // Tüm içerikleri gizle
@@ -1030,13 +1047,58 @@ function initializeApp() {
     }
 }
 
+// ===== MOBILE SHARE BUTTON =====
+function setupShareButton() {
+    const shareBtn = document.getElementById('mobileShareBtn');
+    if (!shareBtn) return;
+
+    shareBtn.addEventListener('click', async () => {
+        const shareData = {
+            title: 'Nick Ned — Premium Şekilli Nick Aracı',
+            text: 'Şekilli nick, sembol ve emoji oluştur:',
+            url: window.location.href.split('#')[0]
+        };
+
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+            } catch (err) {
+                // Kullanıcı iptal etti — sessiz geç
+            }
+            return;
+        }
+
+        // Web Share API yoksa linki panoya kopyala
+        try {
+            await navigator.clipboard.writeText(shareData.url);
+            showToast();
+        } catch (err) {
+            const ta = document.createElement('textarea');
+            ta.value = shareData.url;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast();
+        }
+    });
+}
+
 // ===== TAB SYSTEM =====
 function setupTabSystem() {
     const tabButtons = document.querySelectorAll('.ln-tab-btn');
+    const mobileMenuItems = document.querySelectorAll('.ln-mobile-menu-item');
+    const allTabItems = document.querySelectorAll('.ln-tab-btn, .ln-mobile-menu-item');
     const tabContents = document.querySelectorAll('.ln-tab-content');
     
     // Ana Sayfa yönlendirme butonlarını ekle
     const exploreButtons = document.querySelectorAll('.ln-explore-btn');
+    
+    // Mobile menu elements
+    const hamburgerBtn = document.querySelector('.ln-hamburger-btn');
+    const mobileMenu = document.querySelector('.ln-mobile-menu');
+    const mobileMenuOverlay = document.querySelector('.ln-mobile-menu-overlay');
+    const mobileMenuClose = document.querySelector('.ln-mobile-menu-close');
     
     // Logo tıklama işlevi
     const logo = document.querySelector('.ln-logo');
@@ -1057,6 +1119,15 @@ function setupTabSystem() {
         });
     });
     
+    // Mobile menu item click handlers
+    mobileMenuItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const targetTab = this.getAttribute('data-tab');
+            switchTab(targetTab);
+            closeMobileMenu();
+        });
+    });
+    
     // Ana Sayfa yönlendirme butonları için event listener
     exploreButtons.forEach(button => {
         button.addEventListener('click', function() {
@@ -1064,10 +1135,44 @@ function setupTabSystem() {
             switchTab(targetTab);
         });
     });
+    
+    // Mobile menu toggle handlers
+    if (hamburgerBtn && mobileMenu && mobileMenuOverlay) {
+        hamburgerBtn.addEventListener('click', openMobileMenu);
+        mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', closeMobileMenu);
+        }
+    }
+    
+    function openMobileMenu() {
+        if (!mobileMenu || !mobileMenuOverlay) return;
+        mobileMenu.classList.add('ln-open');
+        mobileMenuOverlay.classList.add('ln-open');
+        mobileMenu.setAttribute('aria-hidden', 'false');
+        if (hamburgerBtn) {
+            hamburgerBtn.setAttribute('aria-expanded', 'true');
+        }
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+        if (!mobileMenu || !mobileMenuOverlay) {
+            document.body.style.overflow = '';
+            return;
+        }
+        mobileMenu.classList.remove('ln-open');
+        mobileMenuOverlay.classList.remove('ln-open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        if (hamburgerBtn) {
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+        }
+        document.body.style.overflow = '';
+    }
 
     function switchTab(tabName) {
-        // Remove active class from all tabs and contents
-        tabButtons.forEach(btn => btn.classList.remove('ln-active'));
+        // Remove active class from all tabs, menu items and contents
+        allTabItems.forEach(btn => btn.classList.remove('ln-active'));
         tabContents.forEach(content => content.classList.remove('ln-active'));
 
         // Add active class to selected tab and content
@@ -1084,8 +1189,14 @@ function setupTabSystem() {
             }
         } else {
             // Diğer sekmeler için normal işlem
-            document.querySelector(`[data-tab="${tabName}"]`).classList.add('ln-active');
-            document.getElementById(tabName).classList.add('ln-active');
+            const tabButton = document.querySelector(`[data-tab="${tabName}"]`);
+            if (tabButton) {
+                tabButton.classList.add('ln-active');
+            }
+            const tabContent = document.getElementById(tabName);
+            if (tabContent) {
+                tabContent.classList.add('ln-active');
+            }
         }
 
         // Scroll to top smoothly
@@ -1100,7 +1211,7 @@ function setupTabSystem() {
     // Ana Sayfaya dönme fonksiyonu
     function switchToHome() {
         // Remove active class from all tabs and contents
-        tabButtons.forEach(btn => btn.classList.remove('ln-active'));
+        allTabItems.forEach(btn => btn.classList.remove('ln-active'));
         tabContents.forEach(content => content.classList.remove('ln-active'));
         
         // Ana Sayfayı aktif et
@@ -1140,16 +1251,53 @@ function setupInputHandler() {
     });
 }
 
+// ===== STYLE CATEGORIES =====
+const styleCategories = {
+    'Kalın': ['Kalın Serif', 'Kalın Sans', 'Instagram Kalın', 'WhatsApp Bold', 'Fantastik Bold'],
+    'İtalik': ['İtalik Serif', 'İtalik Sans', 'Instagram İtalik', 'Fantastik İtalik'],
+    'El Yazısı': ['El Yazısı'],
+    'Gotik & Retro': ['Gotik', 'Şövalye'],
+    'Çerçeveli': ['Baloncuklu', 'İçi Dolu Balon', 'Kutulu', 'İçi Dolu Kutu', 'Siyah Parantezli', 'Balonlu', 'Küçük Büyük'],
+    'Sembollü': ['Yıldızlı', 'Kalpli', 'Ok İşaretli', 'Slash\'li'],
+    'Minimal': ['Monospace', 'Dış Hat', 'Küçük Harf', 'İnce Nick', 'Vurgulu Kırık'],
+    'Eğlenceli': ['Bulanık', 'Kirli', 'Kokmuş', 'Başaşağı', 'Üstü Köprülü', 'Altı Köprülü', 'Ters Yazı']
+};
+
+let activeStyleCategory = 'Tümü';
+
+function setupStyleFilter() {
+    const bar = document.getElementById('stylesFilter');
+    if (!bar) return;
+    bar.innerHTML = '';
+
+    const cats = ['Tümü', ...Object.keys(styleCategories)];
+    cats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'ln-filter-btn' + (cat === activeStyleCategory ? ' ln-active' : '');
+        const count = cat === 'Tümü' ? Object.keys(styles).length : styleCategories[cat].length;
+        btn.innerHTML = `<span>${cat}</span><span class="ln-filter-count">${count}</span>`;
+        btn.addEventListener('click', () => {
+            activeStyleCategory = cat;
+            bar.querySelectorAll('.ln-filter-btn').forEach(b => b.classList.remove('ln-active'));
+            btn.classList.add('ln-active');
+            updateStylesGrid();
+        });
+        bar.appendChild(btn);
+    });
+}
+
 // ===== UPDATE STYLES GRID WITH OPTIMIZATION =====
 function updateStylesGrid() {
     const grid = document.getElementById('stylesGrid');
     grid.innerHTML = '';
 
-    // Kullanıcı metnini belirle (boşsa "Lux Nicker", değilse girilen metin)
-    const textToConvert = nameInputValue.trim() === '' ? 'Lux Nicker' : nameInputValue;
+    // Kullanıcı metnini belirle (boşsa "Nick Ned", değilse girilen metin)
+    const textToConvert = nameInputValue.trim() === '' ? 'Nick Ned' : nameInputValue;
 
-    // Stil sayısını al ve parçalara ayır
-    const styleEntries = Object.entries(styles);
+    // Aktif kategoriye göre stilleri al
+    const styleEntries = activeStyleCategory === 'Tümü'
+        ? Object.entries(styles)
+        : styleCategories[activeStyleCategory].map(name => [name, styles[name]]).filter(([,m]) => m);
     const chunkSize = 10; // Her seferde 10 stil render et
     let currentIndex = 0;
 
@@ -1178,17 +1326,16 @@ function updateStylesGrid() {
 }
 
 function createStyleCard(styleName, styleMap, textToConvert) {
-    const card = document.createElement('div');
-    card.className = 'ln-card';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'ln-card-wrapper';
     
-    // Header Container
-    const headerContainer = document.createElement('div');
-    headerContainer.className = 'ln-card-header';
-    
-    // Title (Başlık)
+    // Title (Başlık) - kartın dışında, ayrı bir etiket olarak
     const title = document.createElement('div');
     title.className = 'ln-card-title';
     title.textContent = styleName;
+    
+    const card = document.createElement('div');
+    card.className = 'ln-card';
     
     // Content Container
     const contentContainer = document.createElement('div');
@@ -1220,8 +1367,8 @@ function createStyleCard(styleName, styleMap, textToConvert) {
         
         // Buton durumunu güncelle
         this.textContent = 'Kopyalandı!';
-        this.style.background = '#6c757d';
-        this.style.color = '#ffffff';
+        this.style.background = '#232946';
+        this.style.color = '#FFFFFF';
         
         setTimeout(() => {
             this.textContent = 'Kopyala';
@@ -1230,17 +1377,17 @@ function createStyleCard(styleName, styleMap, textToConvert) {
     });
     
     // Card yapısını birleştir
-    headerContainer.appendChild(title);
-    
     contentContainer.appendChild(result);
     
     footerContainer.appendChild(copyButton);
     
-    card.appendChild(headerContainer);
     card.appendChild(contentContainer);
     card.appendChild(footerContainer);
     
-    return card;
+    wrapper.appendChild(title);
+    wrapper.appendChild(card);
+    
+    return wrapper;
 }
 
 // ===== TEXT CONVERSION WITH TURKISH SUPPORT & FALLBACK =====
@@ -1248,32 +1395,17 @@ function convertTextWithNormalization(text, styleMap) {
     let convertedText = '';
     
     for (let char of text) {
-        // Türkçe karakter normalizasyonu
-        let normalizedChar = char;
-        switch (char.toLowerCase()) {
-            case 'ı': normalizedChar = 'i'; break;
-            case 'ş': normalizedChar = 's'; break;
-            case 'ç': normalizedChar = 'c'; break;
-            case 'ö': normalizedChar = 'o'; break;
-            case 'ü': normalizedChar = 'u'; break;
-            case 'ğ': normalizedChar = 'g'; break;
-            default: normalizedChar = char; break;
-        }
-        
-        // Büyük harf kontrolü
-        if (char !== char.toLowerCase() && normalizedChar !== char) {
-            normalizedChar = normalizedChar.toUpperCase();
-        }
-        
+        // Türkçe/aksanlı karakter → ASCII taban karakter
+        const base = normalizeForStyle(char);
+
         // Stil haritasında karakter ara
-        let styledChar = styleMap[normalizedChar];
-        
-        // Eğer stil karakteri bulunamadıysa veya kırık ise fallback kullan
+        let styledChar = styleMap[base];
+
+        // Bulunamadıysa/kırıksa normalize edilmiş (noktasız) harfi kullan
         if (!styledChar || isBrokenUnicode(styledChar)) {
-            // Fallback: ana karakteri kullan
-            styledChar = char;
+            styledChar = base;
         }
-        
+
         convertedText += styledChar;
     }
     
@@ -1543,12 +1675,12 @@ const style = document.createElement('style');
 style.textContent = `
     .ln-empty-state {
         text-align: center;
-        color: #6c757d;
+        color: #8A95AC;
         font-size: 16px;
         padding: 40px;
-        background: #f8f9fa;
+        background: #080C14;
         border-radius: 12px;
-        border: 2px dashed #e9ecef;
+        border: 2px dashed #121B2E;
     }
 `;
 document.head.appendChild(style);

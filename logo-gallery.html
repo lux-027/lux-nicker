@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nick Ned — Logo Seçenekleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family:'Inter',-apple-system,sans-serif;
+    background:#F7F8FC;
+    color:#232946;
+    min-height:100vh;
+    padding:44px 24px 90px;
+}
+.page-head { max-width:1200px; margin:0 auto 40px; text-align:center; }
+.page-head h1 { font-family:'Sora',sans-serif; font-size:34px; font-weight:800; letter-spacing:-.5px; }
+.page-head h1 span { color:#4F46E5; }
+.page-head p { color:#6B7394; margin-top:10px; font-size:14.5px; }
+
+.grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:26px; }
+
+.opt {
+    background:#fff;
+    border:1px solid #E3E6F2;
+    border-radius:20px;
+    padding:26px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    box-shadow:0 1px 3px rgba(35,41,70,.06);
+    transition:transform .2s, box-shadow .2s, border-color .2s;
+}
+.opt:hover { transform:translateY(-4px); box-shadow:0 14px 34px rgba(35,41,70,.1); border-color:#4F46E5; }
+.opt.current { border-color:#C9A24B; }
+.opt-current { font-size:10px; font-weight:800; letter-spacing:1.4px; color:#9C7A2E; background:rgba(201,162,75,.14); padding:4px 11px; border-radius:99px; align-self:flex-start; }
+
+.opt-stage { display:flex; align-items:center; gap:22px; }
+.opt-big {
+    width:116px; height:116px;
+    border-radius:24px;
+    background:#F0F2FA;
+    border:1px solid #E3E6F2;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+}
+.opt-big svg { width:88px; height:88px; }
+.opt-contexts { display:flex; flex-direction:column; gap:14px; }
+.ctx { display:flex; align-items:center; gap:10px; font-size:10.5px; font-weight:700; color:#8A90AC; letter-spacing:.6px; text-transform:uppercase; }
+.ctx svg { flex-shrink:0; }
+.ctx-tile {
+    display:flex; align-items:center; gap:8px;
+    background:#fff; border:1px solid #E3E6F2; border-radius:11px;
+    padding:7px 12px 7px 7px;
+}
+.ctx-tile span { font-family:'Sora',sans-serif; font-size:12px; font-weight:800; letter-spacing:1px; color:#232946; text-transform:none; }
+
+.opt-name { font-family:'Sora',sans-serif; font-size:17px; font-weight:800; }
+.opt-desc { font-size:12.5px; color:#6B7394; line-height:1.55; margin-top:4px; }
+
+.opt-foot { display:flex; align-items:center; margin-top:auto; }
+.opt-choose {
+    margin-left:auto;
+    font-size:12.5px; font-weight:800;
+    padding:10px 20px; border-radius:11px;
+    border:none; cursor:pointer;
+    background:#4F46E5; color:#fff;
+    transition:background .15s;
+}
+.opt-choose:hover { background:#3730A3; }
+
+.sec-div {
+    grid-column: 1 / -1;
+    display:flex; align-items:center; gap:16px;
+    margin-top:8px;
+}
+.sec-div span {
+    font-family:'Sora',sans-serif; font-size:14px; font-weight:800;
+    letter-spacing:1.5px; text-transform:uppercase; color:#4F46E5;
+    white-space:nowrap;
+}
+.sec-div::before, .sec-div::after { content:''; flex:1; height:1px; background:#D3D8EC; }
+
+#toast { position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(80px); background:#232946; color:#fff; font-size:13px; font-weight:700; padding:12px 22px; border-radius:99px; transition:transform .3s ease; z-index:99; }
+#toast.show { transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+    <h1>NICK NED <span>LOGO</span> SEÇENEKLERİ</h1>
+    <p>Pearl Indigo paletiyle 8 konsept — büyük önizleme, favicon boyutu ve sidebar görünümüyle birlikte.</p>
+</div>
+
+<div class="grid">
+
+    <!-- 1. TAÇ + KONİK (mevcut) -->
+    <div class="opt current">
+        <span class="opt-current">MEVCUT LOGO</span>
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="g1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B85F5"/><stop offset=".5" stop-color="#4F46E5"/><stop offset="1" stop-color="#3730A3"/></linearGradient><linearGradient id="g1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D68A"/><stop offset=".55" stop-color="#C9A24B"/><stop offset="1" stop-color="#9C7A2E"/></linearGradient></defs><path d="M52 30h96l30 44H22z" fill="url(#g1a)"/><path d="M22 74h156l-78 102z" fill="url(#g1b)"/><g stroke="#232946" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"><path d="M52 30 70 74M148 30l-18 44M100 30v44M70 74l30 102M130 74l-30 102M22 74h156"/></g><path d="M60 38h34l14 20-8 10H50z" fill="#fff" opacity=".38"/><path d="M166 18c1.2 6.8 4 9.6 10.8 10.8-6.8 1.2-9.6 4-10.8 10.8-1.2-6.8-4-9.6-10.8-10.8 6.8-1.2 9.6-4 10.8-10.8z" fill="#4F46E5"/><path d="M30 148c.9 4.9 2.9 6.9 7.8 7.8-4.9.9-6.9 2.9-7.8 7.8-.9-4.9-2.9-6.9-7.8-7.8 4.9-.9 6.9-2.9 7.8-7.8z" fill="#C9A24B"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><path d="M52 30h96l30 44H22z" fill="#4F46E5"/><path d="M22 74h156l-78 102z" fill="#C9A24B"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><path d="M52 30h96l30 44H22z" fill="#4F46E5"/><path d="M22 74h156l-78 102z" fill="#C9A24B"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">Taç + Konik</div><div class="opt-desc">İndigo taç bandı + altın fasetli konik. Mevcut marka — lüks ve hacimli.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="Taç + Konik">Bunu Seç</button></div>
+    </div>
+
+    <!-- 2. L FAYANS -->
+    <div class="opt">
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="g2a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6C5FF0"/><stop offset="1" stop-color="#3730A3"/></linearGradient><linearGradient id="g2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D68A"/><stop offset="1" stop-color="#C9A24B"/></linearGradient></defs><rect x="30" y="30" width="140" height="140" rx="42" fill="url(#g2a)"/><path d="M74 60h26v60h52v26H74z" fill="url(#g2b)"/><path d="M150 44c1.4 8.4 4.8 11.8 13.2 13.2-8.4 1.4-11.8 4.8-13.2 13.2-1.4-8.4-4.8-11.8-13.2-13.2 8.4-1.4 11.8-4.8 13.2-13.2z" fill="#fff" opacity=".9"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><rect x="30" y="30" width="140" height="140" rx="42" fill="#4F46E5"/><path d="M74 60h26v60h52v26H74z" fill="#C9A24B"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><rect x="30" y="30" width="140" height="140" rx="42" fill="#4F46E5"/><path d="M74 60h26v60h52v26H74z" fill="#C9A24B"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">"L" Fayansı</div><div class="opt-desc">İndigo köşeli fayans üstüne altın L monogram + beyaz ışıltı. App ikonu gibi — modern ve sade.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="L Fayansı">Bunu Seç</button></div>
+    </div>
+
+    <!-- 3. PARLAK ELMAS -->
+    <div class="opt">
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="g3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D68A"/><stop offset="1" stop-color="#C9A24B"/></linearGradient><linearGradient id="g3b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B85F5"/><stop offset=".5" stop-color="#4F46E5"/><stop offset="1" stop-color="#3730A3"/></linearGradient></defs><path d="M60 38h80l45 52H15z" fill="url(#g3a)"/><path d="M15 90h170l-85 86z" fill="url(#g3b)"/><g stroke="#232946" stroke-width="2.6" fill="none" opacity=".4" stroke-linecap="round"><path d="M60 38l20 52M140 38l-20 52M100 38v52M60 90l40 86M140 90l-40 86M15 90h170"/></g><path d="M64 44h30l12 20-8 12H54z" fill="#fff" opacity=".4"/><path d="M170 24c1.2 6.8 4 9.6 10.8 10.8-6.8 1.2-9.6 4-10.8 10.8-1.2-6.8-4-9.6-10.8-10.8 6.8-1.2 9.6-4 10.8-10.8z" fill="#4F46E5"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><path d="M60 38h80l45 52H15z" fill="#C9A24B"/><path d="M15 90h170l-85 86z" fill="#4F46E5"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><path d="M60 38h80l45 52H15z" fill="#C9A24B"/><path d="M15 90h170l-85 86z" fill="#4F46E5"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">Parlak Elmas</div><div class="opt-desc">Klasik brilliant kesim — altın üst faset + indigo koni. Renkler mevcut logonun tersi; daha "mücevher" durur.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="Parlak Elmas">Bunu Seç</button></div>
+    </div>
+
+    <!-- 4. MİNİMAL TAÇ -->
+    <div class="opt">
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C5FF0"/><stop offset="1" stop-color="#3730A3"/></linearGradient></defs><circle cx="52" cy="62" r="8" fill="#C9A24B"/><circle cx="148" cy="62" r="8" fill="#C9A24B"/><circle cx="100" cy="40" r="9" fill="#C9A24B"/><path d="M42 146 L56 70 L84 100 L100 56 L116 100 L144 70 L158 146 Z" fill="url(#g4)"/><rect x="42" y="146" width="116" height="20" rx="10" fill="url(#g4)"/><circle cx="100" cy="118" r="10" fill="#C9A24B"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><circle cx="100" cy="40" r="12" fill="#C9A24B"/><path d="M42 146 L56 70 L84 100 L100 56 L116 100 L144 70 L158 146 Z" fill="#4F46E5"/><rect x="42" y="146" width="116" height="20" rx="10" fill="#4F46E5"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><circle cx="100" cy="40" r="12" fill="#C9A24B"/><path d="M42 146 L56 70 L84 100 L100 56 L116 100 L144 70 L158 146 Z" fill="#4F46E5"/><rect x="42" y="146" width="116" height="20" rx="10" fill="#4F46E5"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">Minimal Taç</div><div class="opt-desc">Üç tepeli sade taç, altın mücevher detaylı. "Premium/lüks" mesajını en direkt veren ikon.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="Minimal Taç">Bunu Seç</button></div>
+    </div>
+
+    <!-- 5. DİVİT UCU -->
+    <div class="opt">
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B85F5"/><stop offset=".5" stop-color="#4F46E5"/><stop offset="1" stop-color="#3730A3"/></linearGradient></defs><path d="M100 30 L52 82 L66 150 Q100 170 134 150 L148 82 Z" fill="url(#g5)"/><path d="M100 48v70" stroke="#F7F8FC" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="130" r="9" fill="#C9A24B"/><path d="M70 92 L100 38 L130 92" fill="none" stroke="#fff" stroke-width="3" opacity=".35"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><path d="M100 30 L52 82 L66 150 Q100 170 134 150 L148 82 Z" fill="#4F46E5"/><circle cx="100" cy="130" r="12" fill="#C9A24B"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><path d="M100 30 L52 82 L66 150 Q100 170 134 150 L148 82 Z" fill="#4F46E5"/><circle cx="100" cy="130" r="12" fill="#C9A24B"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">Divit Ucu</div><div class="opt-desc">Dolma kalem ucu — "yazı/nick" aracını temsil eder. Yaratıcı ve araçla anlamca bağlantılı.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="Divit Ucu">Bunu Seç</button></div>
+    </div>
+
+    <!-- 6. KIVILCIM FAYANSI -->
+    <div class="opt">
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D68A"/><stop offset="1" stop-color="#C9A24B"/></linearGradient></defs><rect x="30" y="30" width="140" height="140" rx="42" fill="url(#g6)"/><path d="M100 58c3.2 24 18 38.8 42 42-24 3.2-38.8 18-42 42-3.2-24-18-38.8-42-42 24-3.2 38.8-18 42-42z" fill="#4F46E5"/><path d="M152 44c1.4 8.4 4.8 11.8 13.2 13.2-8.4 1.4-11.8 4.8-13.2 13.2-1.4-8.4-4.8-11.8-13.2-13.2 8.4-1.4 11.8-4.8 13.2-13.2z" fill="#fff" opacity=".85"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><rect x="30" y="30" width="140" height="140" rx="42" fill="#C9A24B"/><path d="M100 58c3.2 24 18 38.8 42 42-24 3.2-38.8 18-42 42-3.2-24-18-38.8-42-42 24-3.2 38.8-18 42-42z" fill="#4F46E5"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><rect x="30" y="30" width="140" height="140" rx="42" fill="#C9A24B"/><path d="M100 58c3.2 24 18 38.8 42 42-24 3.2-38.8-18-42 42-3.2-24-18-38.8-42-42 24-3.2 38.8-18 42-42z" fill="#4F46E5"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">Kıvılcım Fayansı</div><div class="opt-desc">Altın fayans + indigo 4 kollu yıldız — "süsleme/parlatma" çağrışımı. Neşeli ve genç.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="Kıvılcım Fayansı">Bunu Seç</button></div>
+    </div>
+
+    <!-- 7. MONOGRAM HALKA -->
+    <div class="opt">
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="g7a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B85F5"/><stop offset="1" stop-color="#3730A3"/></linearGradient><linearGradient id="g7b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D68A"/><stop offset="1" stop-color="#C9A24B"/></linearGradient></defs><circle cx="100" cy="100" r="76" fill="none" stroke="url(#g7a)" stroke-width="9"/><path d="M114 56 L88 142 L132 142" fill="none" stroke="url(#g7b)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="142" cy="70" r="6" fill="#4F46E5"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><circle cx="100" cy="100" r="76" fill="none" stroke="#4F46E5" stroke-width="12"/><path d="M114 56 L88 142 L132 142" fill="none" stroke="#C9A24B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><circle cx="100" cy="100" r="76" fill="none" stroke="#4F46E5" stroke-width="12"/><path d="M114 56 L88 142 L132 142" fill="none" stroke="#C9A24B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">Monogram Halka</div><div class="opt-desc">İndigo halka içinde italik altın "L". Butik marka damgası gibi — en minimal seçenek.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="Monogram Halka">Bunu Seç</button></div>
+    </div>
+
+    <!-- 8. KRALİYET L -->
+    <div class="opt">
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="g8a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C5FF0"/><stop offset="1" stop-color="#3730A3"/></linearGradient><linearGradient id="g8b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D68A"/><stop offset="1" stop-color="#C9A24B"/></linearGradient></defs><path d="M92 58 L98 40 L110 52 L122 34 L134 52 L146 40 L152 58 Z" fill="url(#g8b)"/><circle cx="98" cy="34" r="5" fill="#4F46E5"/><circle cx="122" cy="28" r="6" fill="#4F46E5"/><circle cx="146" cy="34" r="5" fill="#4F46E5"/><path d="M62 74h30v66h54v30H62z" fill="url(#g8a)"/><path d="M70 82h14v58h-14z" fill="#fff" opacity=".2"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><path d="M92 58 L98 40 L110 52 L122 34 L134 52 L146 40 L152 58 Z" fill="#C9A24B"/><path d="M62 74h30v66h54v30H62z" fill="#4F46E5"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><path d="M92 58 L98 40 L110 52 L122 34 L134 52 L146 40 L152 58 Z" fill="#C9A24B"/><path d="M62 74h30v66h54v30H62z" fill="#4F46E5"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">Kraliyet "L"</div><div class="opt-desc">İndigo L üstünde altın mini taç — marka adını ve lüks temasını tek sembolde birleştirir.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="Kraliyet L">Bunu Seç</button></div>
+    </div>
+
+    <!-- ===== N HARFİ KONSEPTLERİ ===== -->
+    <div class="sec-div"><span>“N” Harfi Konseptleri — Nick Ned’ın N’si</span></div>
+
+    <!-- N1. FASETLİ N -->
+    <div class="opt">
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="n1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B85F5"/><stop offset="1" stop-color="#3730A3"/></linearGradient><linearGradient id="n1b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D68A"/><stop offset="1" stop-color="#9C7A2E"/></linearGradient></defs><path d="M54 44h30v112H54z" fill="url(#n1a)"/><path d="M116 44h30v112h-30z" fill="url(#n1a)"/><path d="M54 44h30L146 156h-30z" fill="url(#n1b)"/><g stroke="#232946" stroke-width="2.4" opacity=".28" stroke-linecap="round"><path d="M54 44l92 112M84 44l-30 40"/></g><path d="M54 44h30v18l-30 8z" fill="#fff" opacity=".22"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><path d="M54 44h30v112H54z" fill="#4F46E5"/><path d="M116 44h30v112h-30z" fill="#4F46E5"/><path d="M54 44h30L146 156h-30z" fill="#C9A24B"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><path d="M54 44h30v112H54z" fill="#4F46E5"/><path d="M116 44h30v112h-30z" fill="#4F46E5"/><path d="M54 44h30L146 156h-30z" fill="#C9A24B"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">Fasetli N</div><div class="opt-desc">İki indigo sütun + çapraz altın faset bandı. Mücevher kesimine gönderme — mevcut marka diline en yakın N.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="Fasetli N">Bunu Seç</button></div>
+    </div>
+
+    <!-- N2. ŞİMŞEKLİ N -->
+    <div class="opt">
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="n2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C5FF0"/><stop offset="1" stop-color="#3730A3"/></linearGradient><linearGradient id="n2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D68A"/><stop offset="1" stop-color="#C9A24B"/></linearGradient></defs><path d="M50 56h28v112H50z" fill="url(#n2a)"/><path d="M122 56h28v112h-28z" fill="url(#n2a)"/><path d="M118 26 L82 106 h19 L86 174 L140 88 h-21 z" fill="url(#n2b)"/><path d="M118 26 L82 106 h19" fill="none" stroke="#fff" stroke-width="3" opacity=".4"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><path d="M50 56h28v112H50z" fill="#4F46E5"/><path d="M122 56h28v112h-28z" fill="#4F46E5"/><path d="M118 26 L82 106 h19 L86 174 L140 88 h-21 z" fill="#C9A24B"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><path d="M50 56h28v112H50z" fill="#4F46E5"/><path d="M122 56h28v112h-28z" fill="#4F46E5"/><path d="M118 26 L82 106 h19 L86 174 L140 88 h-21 z" fill="#C9A24B"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">Şimşekli N</div><div class="opt-desc">N'nin diyagonali altın şimşek — enerjik, gamer hissi. Semboller sekmesindeki ⚡ ile de bağlantılı.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="Şimşekli N">Bunu Seç</button></div>
+    </div>
+
+    <!-- N3. TAÇLI N -->
+    <div class="opt">
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="n3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C5FF0"/><stop offset="1" stop-color="#3730A3"/></linearGradient><linearGradient id="n3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D68A"/><stop offset="1" stop-color="#C9A24B"/></linearGradient></defs><path d="M54 158 V64 h22 l48 66 V64 h26 v94 h-26 l-48 -66 v66 z" fill="url(#n3a)"/><path d="M114 52 l5 -14 9 8 9 -14 9 14 7 -8 5 14z" fill="url(#n3b)"/><circle cx="119" cy="34" r="4" fill="#C9A24B"/><circle cx="137" cy="30" r="5" fill="#C9A24B"/><circle cx="155" cy="34" r="4" fill="#C9A24B"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><path d="M54 158 V64 h22 l48 66 V64 h26 v94 h-26 l-48 -66 v66 z" fill="#4F46E5"/><path d="M114 52 l5 -14 9 8 9 -14 9 14 7 -8 5 14z" fill="#C9A24B"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><path d="M54 158 V64 h22 l48 66 V64 h26 v94 h-26 l-48 -66 v66 z" fill="#4F46E5"/><path d="M114 52 l5 -14 9 8 9 -14 9 14 7 -8 5 14z" fill="#C9A24B"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">Taçlı N</div><div class="opt-desc">Klasik serif hissi veren N + sağ üstünde mini altın taç. "Nicker" adını ve premium temayı tek ikonda birleştirir.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="Taçlı N">Bunu Seç</button></div>
+    </div>
+
+    <!-- N4. N FAYANSI -->
+    <div class="opt">
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="n4a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D68A"/><stop offset="1" stop-color="#C9A24B"/></linearGradient></defs><rect x="28" y="28" width="144" height="144" rx="42" fill="url(#n4a)"/><path d="M64 142 V58 h20 l36 58 V58 h20 v84 h-20 l-36 -58 v58z" fill="#4F46E5"/><path d="M64 58h20l6 10H70z" fill="#fff" opacity=".35"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><rect x="28" y="28" width="144" height="144" rx="42" fill="#C9A24B"/><path d="M64 142 V58 h20 l36 58 V58 h20 v84 h-20 l-36 -58 v58z" fill="#4F46E5"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><rect x="28" y="28" width="144" height="144" rx="42" fill="#C9A24B"/><path d="M64 142 V58 h20 l36 58 V58 h20 v84 h-20 l-36 -58 v58z" fill="#4F46E5"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">N Fayansı</div><div class="opt-desc">Altın köşeli fayans üstüne indigo N. "L Fayansı"nın N versiyonu — temiz app ikonu hissi.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="N Fayansı">Bunu Seç</button></div>
+    </div>
+
+    <!-- N5. ŞERİT N -->
+    <div class="opt">
+        <div class="opt-stage">
+            <div class="opt-big"><svg viewBox="0 0 200 200"><defs><linearGradient id="n5a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C5FF0"/><stop offset="1" stop-color="#3730A3"/></linearGradient><linearGradient id="n5b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D68A"/><stop offset="1" stop-color="#C9A24B"/></linearGradient></defs><path d="M62 156 V44" stroke="url(#n5a)" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M66 48 L138 158" stroke="url(#n5b)" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M140 44 V158" stroke="url(#n5a)" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="162" cy="34" r="6" fill="#C9A24B"/></svg></div>
+            <div class="opt-contexts">
+                <div class="ctx"><svg width="24" height="24" viewBox="0 0 200 200"><path d="M62 156 V44" stroke="#4F46E5" stroke-width="28" stroke-linecap="round" fill="none"/><path d="M66 48 L138 158" stroke="#C9A24B" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M140 44 V158" stroke="#4F46E5" stroke-width="28" stroke-linecap="round" fill="none"/></svg>Favicon 24px</div>
+                <div class="ctx"><div class="ctx-tile"><svg width="26" height="26" viewBox="0 0 200 200"><path d="M62 156 V44" stroke="#4F46E5" stroke-width="28" stroke-linecap="round" fill="none"/><path d="M66 48 L138 158" stroke="#C9A24B" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M140 44 V158" stroke="#4F46E5" stroke-width="28" stroke-linecap="round" fill="none"/></svg><span>NICK NED</span></div>Sidebar</div>
+            </div>
+        </div>
+        <div><div class="opt-name">Şerit N</div><div class="opt-desc">Yuvarlak uçlu üç fırça darbesi: iki indigo sütun + altın diyagonal. En modern, en "şekilli" duruş.</div></div>
+        <div class="opt-foot"><button class="opt-choose" data-name="Şerit N">Bunu Seç</button></div>
+    </div>
+
+</div>
+
+<div id="toast">Kopyalandı — sohbete yapıştırabilirsin.</div>
+
+<script>
+document.querySelectorAll('.opt-choose').forEach(b => {
+    b.addEventListener('click', () => {
+        const label = 'Logo: ' + b.dataset.name;
+        navigator.clipboard?.writeText(label).catch(()=>{});
+        const toast = document.getElementById('toast');
+        toast.textContent = `"${label}" kopyalandı — sohbete yapıştırabilirsin.`;
+        toast.classList.add('show');
+        setTimeout(()=>toast.classList.remove('show'), 2500);
+    });
+});
+</script>
+</body>
+</html>

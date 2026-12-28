@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nick Ned — Yapı Şablonları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family:'Inter',-apple-system,sans-serif;
+    background:#07080B;
+    color:#E8EAF0;
+    min-height:100vh;
+    padding:44px 24px 90px;
+}
+.page-head { max-width:1400px; margin:0 auto 42px; text-align:center; }
+.page-head h1 { font-family:'Sora',sans-serif; font-size:36px; font-weight:800; letter-spacing:-.5px; }
+.page-head h1 span { background:linear-gradient(90deg,#E4E9F2,#8A94AC); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.page-head p { color:#8A92A6; margin-top:12px; font-size:15px; max-width:680px; margin-left:auto; margin-right:auto; line-height:1.65; }
+.page-head .step-note { display:inline-block; margin-top:16px; font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#B9C4D8; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); padding:8px 18px; border-radius:99px; }
+
+.grid { max-width:1400px; margin:0 auto; display:grid; grid-template-columns:1fr; gap:40px; }
+.tpl { display:flex; flex-direction:column; gap:14px; }
+.tpl-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.tpl-num { font-family:'Sora',sans-serif; font-size:13px; font-weight:800; color:#8A92A6; letter-spacing:1px; }
+.tpl-name { font-family:'Sora',sans-serif; font-size:22px; font-weight:800; color:#F2F4F8; }
+.tpl-vibe { font-size:12px; font-weight:600; color:#7A8398; margin-left:auto; }
+.tpl-desc { font-size:13px; color:#98A0B4; line-height:1.6; max-width:900px; }
+.tpl-desc b { color:#C7CEDE; }
+
+/* ============ MOCK PAIR ============ */
+.mocks { display:flex; gap:16px; align-items:stretch; }
+.mocks .mock { flex:1; min-width:0; }
+@media (max-width:700px){ .mocks { flex-direction:column; } .phone { width:100% !important; height:420px !important; } }
+
+.mock, .phone {
+    position:relative;
+    background:#10131B;
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:18px;
+    height:400px;
+    overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.55);
+    display:flex; flex-direction:column;
+    transition:transform .25s, border-color .25s;
+}
+.tpl:hover .mock, .tpl:hover .phone { transform:translateY(-4px); border-color:rgba(255,255,255,.22); }
+
+.phone { width:200px; flex-shrink:0; border-radius:26px; }
+.ph-notch { height:20px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.ph-notch::after { content:''; width:52px; height:5px; border-radius:3px; background:rgba(255,255,255,.14); }
+.ph-tag { position:absolute; top:8px; left:10px; z-index:2; font-size:8px; font-weight:800; letter-spacing:1.4px; color:#8A92A6; text-transform:uppercase; }
+.mock-tag { position:absolute; top:8px; right:10px; z-index:2; font-size:8px; font-weight:800; letter-spacing:1.4px; color:#5A6478; text-transform:uppercase; }
+
+/* shared atoms */
+.mk { font-family:"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji","Noto Sans","Arial Unicode MS",sans-serif; }
+.m-bar { display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid rgba(255,255,255,.07); flex-shrink:0; background:rgba(255,255,255,.02); }
+.m-dot { width:18px; height:18px; border-radius:6px; background:linear-gradient(135deg,#E4E9F2,#8A94AC); display:flex; align-items:center; justify-content:center; font-size:9px; color:#10131B; flex-shrink:0; }
+.m-logo { font-family:'Sora',sans-serif; font-size:10px; font-weight:800; letter-spacing:1.2px; color:#E8EAF0; }
+.m-nav { display:flex; gap:4px; margin-left:auto; }
+.m-nav i { font-style:normal; font-size:9px; font-weight:600; color:#8A92A6; padding:4px 9px; border-radius:99px; }
+.m-nav i.on { background:#E4E9F2; color:#10131B; }
+.m-nav i:not(.on){ border:1px solid rgba(255,255,255,.09); }
+.m-burger { margin-left:auto; width:26px; height:26px; border-radius:8px; border:1px solid rgba(255,255,255,.14); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
+.m-burger i { width:12px; height:1.5px; background:#C7CEDE; border-radius:1px; }
+.m-input { height:32px; border-radius:10px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); display:flex; align-items:center; padding:0 11px; gap:7px; font-size:10px; color:#7A8398; }
+.m-input .ic { color:#B9C4D8; font-size:10px; }
+.m-btn { height:30px; border-radius:9px; display:inline-flex; align-items:center; gap:6px; padding:0 14px; font-size:10.5px; font-weight:700; font-family:'Inter',sans-serif; white-space:nowrap; }
+.m-btn-p { background:#E4E9F2; color:#10131B; }
+.m-btn-g { border:1px solid rgba(255,255,255,.16); color:#C7CEDE; }
+.m-chip { font-size:8.5px; font-weight:600; color:#AEB6C8; padding:4px 10px; border-radius:99px; border:1px solid rgba(255,255,255,.13); white-space:nowrap; }
+.m-chip.on { background:rgba(255,255,255,.12); color:#E8EAF0; border-color:rgba(255,255,255,.25); }
+.m-card { background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.09); border-radius:12px; }
+.m-tag { font-size:7.5px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:#B9C4D8; }
+.m-nick { font-size:13.5px; color:#E8EAF0; }
+.m-copy { font-size:8.5px; font-weight:700; color:#10131B; background:#E4E9F2; padding:4px 10px; border-radius:6px; white-space:nowrap; }
+.m-copy.g { background:transparent; color:#B9C4D8; border:1px solid rgba(255,255,255,.18); }
+.m-badge { display:inline-flex; align-items:center; gap:6px; font-size:8px; font-weight:800; letter-spacing:1.4px; color:#B9C4D8; border:1px solid rgba(255,255,255,.16); padding:5px 11px; border-radius:99px; }
+.m-badge .d { width:5px; height:5px; border-radius:50%; background:#E4E9F2; }
+.m-t { font-family:'Sora',sans-serif; font-weight:800; color:#F2F4F8; }
+.m-p { font-size:9.5px; color:#8A92A6; line-height:1.55; }
+.m-foot { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; border-top:1px solid rgba(255,255,255,.07); font-size:8.5px; color:#7A8398; flex-shrink:0; }
+
+/* phone atoms (smaller) */
+.phone .m-bar { padding:7px 10px; }
+.phone .m-input { height:28px; font-size:9px; }
+.phone .m-btn { height:26px; font-size:9.5px; padding:0 11px; }
+.phone .m-chip { font-size:7.5px; padding:3px 8px; }
+.phone .m-nick { font-size:11px; }
+.phone .m-copy { font-size:7.5px; padding:3px 8px; }
+.phone .m-tag { font-size:6.5px; }
+.phone .m-p { font-size:8px; }
+.phone .m-badge { font-size:7px; padding:4px 9px; }
+
+/* ===== T1 ATÖLYE ===== */
+.m1-body { flex:1; display:flex; min-height:0; }
+.m1-side { width:33%; border-right:1px solid rgba(255,255,255,.07); padding:14px; display:flex; flex-direction:column; gap:12px; }
+.m1-filters { display:flex; flex-wrap:wrap; gap:5px; }
+.m1-cats { display:flex; flex-direction:column; gap:7px; }
+.m1-cat { display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-radius:9px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); font-size:9.5px; color:#AEB6C8; font-weight:600; }
+.m1-cat b { color:#7A8398; }
+.m1-main { flex:1; padding:14px; display:grid; grid-template-columns:1fr 1fr; gap:11px; align-content:start; overflow:hidden; }
+.m1-card { padding:11px 12px; display:flex; flex-direction:column; gap:8px; }
+.m1-card .top { display:flex; justify-content:space-between; align-items:center; }
+/* phone T1 */
+.p1-body { flex:1; display:flex; flex-direction:column; gap:8px; padding:10px; overflow:hidden; }
+.p1-chips { display:flex; gap:5px; overflow:hidden; }
+.p1-card { padding:9px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+
+/* ===== T2 SAHNE ===== */
+.m2-hero { text-align:center; padding:20px 24px 12px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.m2-hero h3 { font-size:19px; line-height:1.2; }
+.m2-hero h3 em { font-style:normal; color:#B9C4D8; }
+.m2-cta { display:flex; gap:8px; }
+.m2-steps { flex:1; padding:6px 16px 12px; display:grid; grid-template-columns:repeat(3,1fr); gap:11px; }
+.m2-step { padding:12px; display:flex; flex-direction:column; gap:7px; }
+.m2-step .num { font-size:8px; font-weight:800; color:#B9C4D8; border:1px solid rgba(255,255,255,.2); padding:3px 8px; border-radius:99px; align-self:flex-start; }
+.m2-step h5 { font-size:10px; font-weight:700; color:#E8EAF0; }
+.m2-step p { font-size:8px; color:#7A8398; line-height:1.5; }
+/* phone T2 */
+.p2-body { flex:1; display:flex; flex-direction:column; align-items:center; gap:9px; padding:14px 12px; text-align:center; overflow:hidden; }
+.p2-body h3 { font-size:14px; }
+.p2-steps { width:100%; display:flex; flex-direction:column; gap:7px; }
+.p2-step { padding:9px 11px; display:flex; align-items:center; gap:9px; text-align:left; }
+.p2-step .num { font-size:7.5px; font-weight:800; color:#B9C4D8; border:1px solid rgba(255,255,255,.2); padding:2px 7px; border-radius:99px; }
+.p2-step h5 { font-size:9px; font-weight:700; color:#E8EAF0; }
+.p2-step p { font-size:7px; color:#7A8398; }
+
+/* ===== T3 PANEL ===== */
+.m3-body { flex:1; display:flex; min-height:0; }
+.m3-side { width:26%; border-right:1px solid rgba(255,255,255,.07); padding:12px 10px; display:flex; flex-direction:column; gap:4px; }
+.m3-brand { display:flex; align-items:center; gap:8px; padding:2px 6px 12px; }
+.m3-item { display:flex; align-items:center; gap:8px; padding:7px 8px; border-radius:8px; font-size:9.5px; font-weight:600; color:#8A92A6; }
+.m3-item i { width:14px; height:14px; border-radius:5px; background:rgba(255,255,255,.09); flex-shrink:0; font-style:normal; font-size:8px; display:flex; align-items:center; justify-content:center; }
+.m3-item.on { background:rgba(255,255,255,.09); color:#E8EAF0; }
+.m3-item.on i { background:linear-gradient(135deg,#E4E9F2,#8A94AC); color:#10131B; }
+.m3-side .spacer { flex:1; }
+.m3-stat { padding:9px 10px; border-radius:9px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); font-size:8.5px; color:#8A92A6; }
+.m3-stat b { display:block; font-size:13px; color:#E8EAF0; font-family:'Sora',sans-serif; }
+.m3-main { flex:1; padding:13px 15px; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
+.m3-head { display:flex; align-items:center; justify-content:space-between; }
+.m3-head h4 { font-size:13px; }
+.m3-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.m3-card { padding:11px 12px; display:flex; flex-direction:column; gap:8px; }
+.m3-card .top { display:flex; justify-content:space-between; align-items:center; }
+/* phone T3 */
+.p3-body { flex:1; display:flex; flex-direction:column; gap:8px; padding:10px; overflow:hidden; }
+.p3-card { padding:9px 10px; display:flex; flex-direction:column; gap:6px; }
+.p3-card .top { display:flex; justify-content:space-between; align-items:center; }
+.p3-tabbar { display:flex; border-top:1px solid rgba(255,255,255,.08); flex-shrink:0; }
+.p3-tabbar i { flex:1; padding:9px 0; font-style:normal; font-size:11px; text-align:center; color:#7A8398; }
+.p3-tabbar i.on { color:#E8EAF0; border-top:2px solid #E4E9F2; }
+
+/* ===== T4 VİTRİN ===== */
+.m4-hero { display:flex; gap:16px; padding:18px 20px 12px; }
+.m4-txt { flex:1.25; display:flex; flex-direction:column; gap:10px; justify-content:center; }
+.m4-txt h3 { font-size:21px; line-height:1.15; }
+.m4-txt h3 em { font-style:normal; color:#B9C4D8; }
+.m4-show { flex:1; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.10); padding:12px; display:flex; flex-direction:column; gap:8px; justify-content:center; }
+.m4-show .row { display:flex; align-items:center; justify-content:space-between; padding:7px 10px; border-radius:9px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); }
+.m4-cols { flex:1; display:flex; gap:14px; padding:0 20px 16px; min-height:0; }
+.m4-col-a { flex:1.35; display:flex; }
+.m4-col-b { flex:1; display:flex; flex-direction:column; gap:11px; }
+.m4-col-a .m-card, .m4-col-b .m-card { flex:1; padding:12px; display:flex; flex-direction:column; gap:7px; justify-content:center; }
+/* phone T4 */
+.p4-body { flex:1; display:flex; flex-direction:column; gap:10px; padding:14px 12px; overflow:hidden; }
+.p4-body h3 { font-size:16px; }
+.p4-show { padding:9px; display:flex; flex-direction:column; gap:6px; }
+.p4-show .row { display:flex; align-items:center; justify-content:space-between; padding:6px 8px; border-radius:8px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); }
+.p4-card { padding:10px; display:flex; flex-direction:column; gap:6px; }
+
+/* ===== T5 TERMİNAL ===== */
+.m5-body { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:0 52px; }
+.m5-input { width:100%; height:46px; border-radius:13px; background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.18); display:flex; align-items:center; padding:0 16px; gap:10px; }
+.m5-input .cur { width:8px; height:17px; border-radius:2px; background:#E4E9F2; animation:blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity:.15; } }
+.m5-input span { font-size:11px; color:#7A8398; }
+.m5-input .kbd { margin-left:auto; font-size:9px; color:#7A8398; border:1px solid rgba(255,255,255,.15); padding:3px 8px; border-radius:6px; }
+.m5-chips { display:flex; gap:8px; }
+.m5-list { width:100%; display:flex; flex-direction:column; gap:8px; }
+.m5-list .row { display:flex; align-items:center; gap:10px; padding:9px 13px; border-radius:11px; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.08); }
+.m5-list .nick { flex:1; font-size:13px; }
+.m5-list .lbl { font-size:8px; font-weight:700; color:#7A8398; letter-spacing:.8px; text-transform:uppercase; }
+/* phone T5 */
+.p5-body { flex:1; display:flex; flex-direction:column; gap:9px; padding:14px 11px; overflow:hidden; }
+.p5-list { display:flex; flex-direction:column; gap:6px; }
+.p5-list .row { display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:9px; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.08); }
+.p5-list .nick { flex:1; font-size:10.5px; }
+
+/* ===== T6 GALERİ ===== */
+.m6-tools { display:flex; gap:9px; padding:12px 16px 10px; }
+.m6-tools .m-input { flex:1; }
+.m6-cats { display:flex; gap:6px; padding:0 16px 12px; overflow:hidden; }
+.m6-wall { flex:1; padding:0 16px 14px; display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
+.m6-card { padding:11px 10px; display:flex; flex-direction:column; align-items:center; gap:7px; }
+.m6-card .m-nick { font-size:11.5px; }
+.m6-card .m-copy { font-size:7.5px; padding:4px 9px; }
+/* phone T6 */
+.p6-wall { flex:1; padding:0 10px 10px; display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.p6-card { padding:9px 7px; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.p6-card .m-nick { font-size:10px; }
+
+/* choose row */
+.tpl-foot { display:flex; align-items:center; gap:12px; }
+.tpl-best { font-size:11.5px; color:#6E7790; flex:1; }
+.tpl-best b { color:#AEB6C8; }
+.tpl-choose { font-size:12.5px; font-weight:800; padding:10px 20px; border-radius:11px; border:none; cursor:pointer; background:#E4E9F2; color:#10131B; }
+.tpl-choose:hover { filter:brightness(1.12); }
+
+#toast { position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(80px); background:#fff; color:#000; font-size:13px; font-weight:700; padding:12px 22px; border-radius:99px; transition:transform .3s ease; z-index:99; }
+#toast.show { transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+    <h1>LUX <span>NICKER</span> — Yapı Şablonları</h1>
+    <p>Gerçek içerikli demolar — her şablonun <b>masaüstü + mobil</b> görünümü yan yana. Yapıyı seç, sonra tema rengini üstüne giydireceğiz.</p>
+    <div class="step-note">Adım 1 / 2 — Önce yapıyı seç</div>
+</div>
+
+<div class="grid">
+
+    <!-- ============ 1. ATÖLYE ============ -->
+    <div class="tpl">
+        <div class="tpl-head"><span class="tpl-num">ŞABLON 01</span><span class="tpl-name">Atölye</span><span class="tpl-vibe">Araç odaklı · çift panelli</span></div>
+        <div class="mocks">
+            <div class="mock"><span class="mock-tag">Masaüstü</span>
+                <div class="m-bar"><div class="m-dot">✦</div><div class="m-logo">NICK NED</div>
+                    <div class="m-nav"><i class="on">Atölye</i><i>Semboller</i><i>Emojiler</i><i>Blog</i></div></div>
+                <div class="m1-body">
+                    <div class="m1-side">
+                        <div class="m-input"><span class="ic">✎</span> Nickinizi yazın…</div>
+                        <div class="m1-filters"><span class="m-chip on">Popüler</span><span class="m-chip">Klasik</span><span class="m-chip">Süslemeli</span><span class="m-chip">Minimal</span></div>
+                        <div class="m1-cats">
+                            <div class="m1-cat">Yazı Stilleri <b>124</b></div>
+                            <div class="m1-cat">Nadir Semboller <b>500+</b></div>
+                            <div class="m1-cat">Emojiler <b>300+</b></div>
+                            <div class="m1-cat">Blog Yazıları <b>3</b></div>
+                        </div>
+                    </div>
+                    <div class="m1-main">
+                        <div class="m1-card m-card"><div class="top"><span class="m-tag">Süslü</span><span class="m-copy">Kopyala</span></div><span class="m-nick mk">꧁☬ 𝓛𝓾𝔁 𝓝𝓲𝓬𝓴 ☬꧂</span></div>
+                        <div class="m1-card m-card"><div class="top"><span class="m-tag">Gotik</span><span class="m-copy">Kopyala</span></div><span class="m-nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span></div>
+                        <div class="m1-card m-card"><div class="top"><span class="m-tag">Yıldız</span><span class="m-copy">Kopyala</span></div><span class="m-nick mk">★ 𝓝𝓲𝓬𝓴 ★</span></div>
+                        <div class="m1-card m-card"><div class="m-tag">Minimal</div><span class="m-nick mk">˚₊· ͟͟͞➳ lux</span><div><span class="m-copy g">Kopyala</span></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="phone"><span class="ph-tag">Mobil</span><div class="ph-notch"></div>
+                <div class="m-bar"><div class="m-dot">✦</div><div class="m-logo">LUX</div><div class="m-burger"><i></i><i></i><i></i></div></div>
+                <div class="p1-body">
+                    <div class="m-input"><span class="ic">✎</span> Nickinizi yazın…</div>
+                    <div class="p1-chips"><span class="m-chip on">Popüler</span><span class="m-chip">Klasik</span><span class="m-chip">Süslemeli</span></div>
+                    <div class="p1-card m-card"><span class="m-nick mk">꧁☬ 𝓛𝓾𝔁 ☬꧂</span><span class="m-copy">Kopyala</span></div>
+                    <div class="p1-card m-card"><span class="m-nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span><span class="m-copy g">Kopyala</span></div>
+                    <div class="p1-card m-card"><span class="m-nick mk">★ 𝓝𝓲𝓬𝓴 ★</span><span class="m-copy g">Kopyala</span></div>
+                    <div class="p1-card m-card"><span class="m-nick mk">˚₊· ➳ lux</span><span class="m-copy g">Kopyala</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tpl-desc"><b>Masaüstünde</b> sol panel sabit (input + filtre + kategori sayaçları), sağda kartlar. <b>Mobilde</b> panel üstte çubuğa dönüşür, kartlar tek sütun akar.</div>
+        <div class="tpl-foot"><span class="tpl-best"><b>En iyi:</b> aracı öne çıkaran hızlı, işlevsel kullanım</span><button class="tpl-choose" data-name="Atölye">Bu Şablonu Seç</button></div>
+    </div>
+
+    <!-- ============ 2. SAHNE ============ -->
+    <div class="tpl">
+        <div class="tpl-head"><span class="tpl-num">ŞABLON 02</span><span class="tpl-name">Sahne</span><span class="tpl-vibe">Merkez sahne · klasik landing</span></div>
+        <div class="mocks">
+            <div class="mock"><span class="mock-tag">Masaüstü</span>
+                <div class="m-bar"><div class="m-dot">✦</div><div class="m-logo">NICK NED</div>
+                    <div class="m-nav"><i class="on">Ana Sayfa</i><i>Stiller</i><i>Semboller</i><i>Blog</i></div></div>
+                <div class="m2-hero">
+                    <span class="m-badge"><span class="d"></span>PREMIUM NICK STÜDYOSU</span>
+                    <h3 class="m-t">Nickini <em>Sanata</em> Dönüştür</h3>
+                    <span class="m-p">100+ stil · 500+ sembol · tek tıkla kopyala</span>
+                    <div class="m2-cta"><span class="m-btn m-btn-p">Nick Oluştur →</span><span class="m-btn m-btn-g">Sembolleri Keşfet</span></div>
+                </div>
+                <div class="m2-steps">
+                    <div class="m2-step m-card"><span class="num">01</span><h5>Nickini Yaz</h5><p>Metni gir, stiller anında üretilsin.</p></div>
+                    <div class="m2-step m-card"><span class="num">02</span><h5>Stilini Seç</h5><p>Yüzlerce stil arasından beğen.</p></div>
+                    <div class="m2-step m-card"><span class="num">03</span><h5>Kopyala</h5><p>Tek tıkla panona, her yerde kullan.</p></div>
+                </div>
+                <div class="m-foot"><span>© 2026 Nick Ned</span><span>Gizlilik · İletişim</span></div>
+            </div>
+            <div class="phone"><span class="ph-tag">Mobil</span><div class="ph-notch"></div>
+                <div class="m-bar"><div class="m-dot">✦</div><div class="m-logo">LUX</div><div class="m-burger"><i></i><i></i><i></i></div></div>
+                <div class="p2-body">
+                    <span class="m-badge"><span class="d"></span>NICK STÜDYOSU</span>
+                    <h3 class="m-t">Nickini <em style="font-style:normal;color:#B9C4D8">Sanata</em> Dönüştür</h3>
+                    <div class="m2-cta"><span class="m-btn m-btn-p">Nick Oluştur →</span></div>
+                    <div class="p2-steps">
+                        <div class="p2-step m-card"><span class="num">01</span><div><h5>Nickini Yaz</h5><p>Metni gir</p></div></div>
+                        <div class="p2-step m-card"><span class="num">02</span><div><h5>Stilini Seç</h5><p>Beğen</p></div></div>
+                        <div class="p2-step m-card"><span class="num">03</span><div><h5>Kopyala</h5><p>Tek tık</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tpl-desc"><b>Masaüstünde</b> ortalanmış hero + 3'lü simetrik kartlar. <b>Mobilde</b> hero kompaktleşir, adım kartları yatay satır listesine dönüşür.</div>
+        <div class="tpl-foot"><span class="tpl-best"><b>En iyi:</b> tanıdık, güven veren klasik sunum</span><button class="tpl-choose" data-name="Sahne">Bu Şablonu Seç</button></div>
+    </div>
+
+    <!-- ============ 3. PANEL ============ -->
+    <div class="tpl">
+        <div class="tpl-head"><span class="tpl-num">ŞABLON 03</span><span class="tpl-name">Panel</span><span class="tpl-vibe">Uygulama · yan menülü</span></div>
+        <div class="mocks">
+            <div class="mock"><span class="mock-tag">Masaüstü</span>
+                <div class="m3-body">
+                    <div class="m3-side">
+                        <div class="m3-brand"><div class="m-dot">✦</div><div class="m-logo">LUX</div></div>
+                        <div class="m3-item on"><i>⌂</i>Ana Sayfa</div>
+                        <div class="m3-item"><i>✎</i>Yazı Stilleri</div>
+                        <div class="m3-item"><i>⚡</i>Semboller</div>
+                        <div class="m3-item"><i>☺</i>Emojiler</div>
+                        <div class="m3-item"><i>▤</i>Blog</div>
+                        <div class="spacer"></div>
+                        <div class="m3-stat"><b>2.843</b>Toplam kopyalama</div>
+                    </div>
+                    <div class="m3-main">
+                        <div class="m3-head"><h4 class="m-t">Şekilli Nick Oluşturucu</h4><span class="m-chip">124 stil</span></div>
+                        <div class="m-input"><span class="ic">✎</span> Nickinizi yazın…</div>
+                        <div class="m3-grid">
+                            <div class="m3-card m-card"><div class="top"><span class="m-tag">Süslü</span><span class="m-copy">Kopyala</span></div><span class="m-nick mk">꧁☬ 𝓛𝓾𝔁 ☬꧂</span></div>
+                            <div class="m3-card m-card"><div class="top"><span class="m-tag">Gotik</span><span class="m-copy">Kopyala</span></div><span class="m-nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span></div>
+                            <div class="m3-card m-card"><div class="top"><span class="m-tag">Yıldız</span><span class="m-copy">Kopyala</span></div><span class="m-nick mk">★ 𝓝𝓲𝓬𝓴 ★</span></div>
+                            <div class="m3-card m-card"><div class="top"><span class="m-tag">Çift</span><span class="m-copy">Kopyala</span></div><span class="m-nick mk">𝕃𝕦𝕩 ℕ𝕚𝕔𝕜</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="phone"><span class="ph-tag">Mobil</span><div class="ph-notch"></div>
+                <div class="p3-body">
+                    <h4 class="m-t" style="font-size:12px">Nick Oluşturucu</h4>
+                    <div class="m-input"><span class="ic">✎</span> Nickinizi yazın…</div>
+                    <div class="p3-card m-card"><div class="top"><span class="m-tag">Süslü</span></div><span class="m-nick mk">꧁☬ 𝓛𝓾𝔁 ☬꧂</span><span class="m-copy" style="align-self:flex-start">Kopyala</span></div>
+                    <div class="p3-card m-card"><div class="top"><span class="m-tag">Gotik</span></div><span class="m-nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span></div>
+                </div>
+                <div class="p3-tabbar"><i class="on">⌂</i><i>✎</i><i>⚡</i><i>☺</i><i>▤</i></div>
+            </div>
+        </div>
+        <div class="tpl-desc"><b>Masaüstünde</b> sol sabit menü + sayaç — uygulama hissi. <b>Mobilde</b> yan menü alta tab bar'a dönüşür (telefon uygulaması gibi).</div>
+        <div class="tpl-foot"><span class="tpl-best"><b>En iyi:</b> uygulama deneyimi, sık kullanım</span><button class="tpl-choose" data-name="Panel">Bu Şablonu Seç</button></div>
+    </div>
+
+    <!-- ============ 4. VİTRİN ============ -->
+    <div class="tpl">
+        <div class="tpl-head"><span class="tpl-num">ŞABLON 04</span><span class="tpl-name">Vitrin</span><span class="tpl-vibe">Editoryal · asimetrik</span></div>
+        <div class="mocks">
+            <div class="mock"><span class="mock-tag">Masaüstü</span>
+                <div class="m-bar"><div class="m-dot">✦</div><div class="m-logo">NICK NED</div>
+                    <div class="m-nav"><i>Manifesto</i><i>Stiller</i><i>Galeri</i><i>Blog</i></div></div>
+                <div class="m4-hero">
+                    <div class="m4-txt">
+                        <span class="m-badge" style="align-self:flex-start"><span class="d"></span>NICK STÜDYOSU</span>
+                        <h3 class="m-t">Nickin bir<br><em>imzadır.</em></h3>
+                        <span class="m-p">Yüzlerce el yapımı stil, tek tıkla panona.</span>
+                        <div class="m2-cta"><span class="m-btn m-btn-p">Stüdyoya Gir →</span></div>
+                    </div>
+                    <div class="m4-show">
+                        <div class="row"><span class="m-nick mk" style="font-size:11.5px">꧁☬ 𝓛𝓾𝔁 ☬꧂</span><span class="m-copy">Kopyala</span></div>
+                        <div class="row"><span class="m-nick mk" style="font-size:11.5px">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span><span class="m-copy g">Kopyala</span></div>
+                        <div class="row"><span class="m-nick mk" style="font-size:11.5px">✧･ﾟlux･ﾟ✧</span><span class="m-copy g">Kopyala</span></div>
+                    </div>
+                </div>
+                <div class="m4-cols">
+                    <div class="m4-col-a"><div class="m-card"><span class="m-tag">Öne Çıkan</span><span class="m-nick mk" style="font-size:12px">꧁༺ 𝓛𝓾𝔁 𝓝𝓲𝓬𝓴 ༻꧂</span><span class="m-p">Haftanın en çok kopyalanan stili — 12.4K kullanım.</span></div></div>
+                    <div class="m4-col-b">
+                        <div class="m-card"><span class="m-tag">Semboller</span><span class="m-nick mk" style="font-size:12px">♛ ✦ ⚡ </span></div>
+                        <div class="m-card"><span class="m-tag">Blog</span><span class="m-p">2026'nın en popüler nick stilleri →</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="phone"><span class="ph-tag">Mobil</span><div class="ph-notch"></div>
+                <div class="m-bar"><div class="m-dot">✦</div><div class="m-logo">LUX</div><div class="m-burger"><i></i><i></i><i></i></div></div>
+                <div class="p4-body">
+                    <span class="m-badge" style="align-self:flex-start"><span class="d"></span>STÜDYO</span>
+                    <h3 class="m-t">Nickin bir <em style="font-style:normal;color:#B9C4D8">imzadır.</em></h3>
+                    <div class="p4-show m-card">
+                        <div class="row"><span class="m-nick mk" style="font-size:10px">꧁☬ 𝓛𝓾𝔁 ☬꧂</span><span class="m-copy">Kopyala</span></div>
+                        <div class="row"><span class="m-nick mk" style="font-size:10px">✧･ﾟlux･ﾟ✧</span><span class="m-copy g">Kopyala</span></div>
+                    </div>
+                    <div class="p4-card m-card"><span class="m-tag">Öne Çıkan</span><span class="m-nick mk" style="font-size:10.5px">꧁༺ 𝓛𝓾𝔁 ༻꧂</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tpl-desc"><b>Masaüstünde</b> sol manifesto + sağ canlı vitrin kartı + asimetrik bloklar. <b>Mobilde</b> dikey akış: başlık → vitrin → öne çıkan.</div>
+        <div class="tpl-foot"><span class="tpl-best"><b>En iyi:</b> marka hikâyesi + butik premium algı</span><button class="tpl-choose" data-name="Vitrin">Bu Şablonu Seç</button></div>
+    </div>
+
+    <!-- ============ 5. TERMİNAL ============ -->
+    <div class="tpl">
+        <div class="tpl-head"><span class="tpl-num">ŞABLON 05</span><span class="tpl-name">Terminal</span><span class="tpl-vibe">Minimal · spotlight</span></div>
+        <div class="mocks">
+            <div class="mock"><span class="mock-tag">Masaüstü</span>
+                <div class="m-bar"><div class="m-dot">✦</div><div class="m-logo">NICK NED</div>
+                    <div class="m-nav"><i>Semboller</i><i>Emojiler</i><i>Blog</i></div></div>
+                <div class="m5-body">
+                    <div class="m5-input"><div class="cur"></div><span>nickinizi yazın, stiller anında listelensin…</span><span class="kbd">↵ Enter</span></div>
+                    <div class="m5-chips"><span class="m-chip on">Popüler</span><span class="m-chip">Yeni Çıkan</span><span class="m-chip">Sembol Ekle</span></div>
+                    <div class="m5-list">
+                        <div class="row"><span class="nick mk">꧁☬ 𝓛𝓾𝔁 𝓝𝓲𝓬𝓴 ☬꧂</span><span class="lbl">Süslü</span><span class="m-copy">Kopyala</span></div>
+                        <div class="row"><span class="nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span><span class="lbl">Gotik</span><span class="m-copy g">Kopyala</span></div>
+                        <div class="row"><span class="nick mk">★ 𝓝𝓲𝓬𝓴 ★</span><span class="lbl">Yıldız</span><span class="m-copy g">Kopyala</span></div>
+                        <div class="row"><span class="nick mk">˚₊· ͟͟͞➳ lux nicker</span><span class="lbl">Minimal</span><span class="m-copy g">Kopyala</span></div>
+                    </div>
+                </div>
+                <div class="m-foot"><span>© 2026 Nick Ned</span><span>124 stil hazır</span></div>
+            </div>
+            <div class="phone"><span class="ph-tag">Mobil</span><div class="ph-notch"></div>
+                <div class="m-bar"><div class="m-dot">✦</div><div class="m-logo">LUX</div><div class="m-burger"><i></i><i></i><i></i></div></div>
+                <div class="p5-body">
+                    <div class="m5-input" style="height:38px"><div class="cur"></div><span>nickinizi yazın…</span></div>
+                    <div class="m5-chips"><span class="m-chip on">Popüler</span><span class="m-chip">Yeni</span></div>
+                    <div class="p5-list">
+                        <div class="row"><span class="nick mk">꧁☬ 𝓛𝓾𝔁 ☬꧂</span><span class="m-copy">Kopyala</span></div>
+                        <div class="row"><span class="nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span><span class="m-copy g">Kopyala</span></div>
+                        <div class="row"><span class="nick mk">★ 𝓝𝓲𝓬𝓴 ★</span><span class="m-copy g">Kopyala</span></div>
+                        <div class="row"><span class="nick mk">˚₊· ➳ lux</span><span class="m-copy g">Kopyala</span></div>
+                        <div class="row"><span class="nick mk">✧･ﾟlux･ﾟ✧</span><span class="m-copy g">Kopyala</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tpl-desc">Her iki ekranda da <b>tek odak input</b>: yaz → satır liste sonuçlar. Mobil için zaten doğal olarak en uygun yapı — hiç şey kaybolmaz.</div>
+        <div class="tpl-foot"><span class="tpl-best"><b>En iyi:</b> hız odaklı, sıfır dağınıklık</span><button class="tpl-choose" data-name="Terminal">Bu Şablonu Seç</button></div>
+    </div>
+
+    <!-- ============ 6. GALERİ ============ -->
+    <div class="tpl">
+        <div class="tpl-head"><span class="tpl-num">ŞABLON 06</span><span class="tpl-name">Galeri</span><span class="tpl-vibe">Kart duvarı · keşif odaklı</span></div>
+        <div class="mocks">
+            <div class="mock"><span class="mock-tag">Masaüstü</span>
+                <div class="m-bar"><div class="m-dot">✦</div><div class="m-logo">NICK NED</div>
+                    <div class="m-nav"><i class="on">Galeri</i><i>Kategoriler</i><i>Blog</i></div></div>
+                <div class="m6-tools"><div class="m-input"><span class="ic">✎</span> Nickinizi yazın — tüm duvar güncellenir…</div><span class="m-btn m-btn-p">Filtrele</span></div>
+                <div class="m6-cats"><span class="m-chip on">Tümü</span><span class="m-chip">Süslü</span><span class="m-chip">Gotik</span><span class="m-chip">El Yazısı</span><span class="m-chip">Sembollü</span><span class="m-chip">Minimal</span></div>
+                <div class="m6-wall">
+                    <div class="m6-card m-card"><span class="m-nick mk">꧁☬ 𝓛𝓾𝔁 ☬꧂</span><span class="m-copy">Kopyala</span></div>
+                    <div class="m6-card m-card"><span class="m-nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span><span class="m-copy g">Kopyala</span></div>
+                    <div class="m6-card m-card"><span class="m-nick mk">★ 𝓝𝓲𝓬𝓴 ★</span><span class="m-copy g">Kopyala</span></div>
+                    <div class="m6-card m-card"><span class="m-nick mk">𝕃𝕦𝕩 ℕ𝕚𝕔𝕜</span><span class="m-copy g">Kopyala</span></div>
+                    <div class="m6-card m-card"><span class="m-nick mk">꧁༺ 𝓛𝓾𝔁 ༻꧂</span><span class="m-copy g">Kopyala</span></div>
+                    <div class="m6-card m-card"><span class="m-nick mk">✧･ﾟlux･ﾟ✧</span><span class="m-copy g">Kopyala</span></div>
+                    <div class="m6-card m-card"><span class="m-nick mk">𝔏𝔲𝔵 𝔑𝔦𝔠𝔨</span><span class="m-copy g">Kopyala</span></div>
+                    <div class="m6-card m-card"><span class="m-nick mk">˚₊· lux .˚ₓ</span><span class="m-copy g">Kopyala</span></div>
+                </div>
+            </div>
+            <div class="phone"><span class="ph-tag">Mobil</span><div class="ph-notch"></div>
+                <div class="m-bar"><div class="m-dot">✦</div><div class="m-logo">LUX</div><div class="m-burger"><i></i><i></i><i></i></div></div>
+                <div class="m6-tools" style="padding:10px"><div class="m-input"><span class="ic">✎</span> Nickinizi yazın…</div></div>
+                <div class="m6-cats" style="padding:0 10px 10px"><span class="m-chip on">Tümü</span><span class="m-chip">Süslü</span><span class="m-chip">Gotik</span><span class="m-chip">Minimal</span></div>
+                <div class="p6-wall">
+                    <div class="p6-card m-card"><span class="m-nick mk">꧁☬ 𝓛𝓾𝔁 ☬꧂</span><span class="m-copy">Kopyala</span></div>
+                    <div class="p6-card m-card"><span class="m-nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span><span class="m-copy g">Kopyala</span></div>
+                    <div class="p6-card m-card"><span class="m-nick mk">★ 𝓝𝓲𝓬𝓴 ★</span><span class="m-copy g">Kopyala</span></div>
+                    <div class="p6-card m-card"><span class="m-nick mk">✧･ﾟlux･ﾟ✧</span><span class="m-copy g">Kopyala</span></div>
+                    <div class="p6-card m-card"><span class="m-nick mk">𝕃𝕦𝕩 ℕ𝕚𝕔𝕜</span><span class="m-copy g">Kopyala</span></div>
+                    <div class="p6-card m-card"><span class="m-nick mk">˚₊· lux ˚ₓ</span><span class="m-copy g">Kopyala</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tpl-desc"><b>Masaüstünde</b> 4 sütunlu stil duvarı + araç barı. <b>Mobilde</b> 2 sütuna düşer — kaydırdıkça keşif devam eder.</div>
+        <div class="tpl-foot"><span class="tpl-best"><b>En iyi:</b> görsel keşif, bol içerik hissi</span><button class="tpl-choose" data-name="Galeri">Bu Şablonu Seç</button></div>
+    </div>
+
+</div>
+
+<div id="toast">Kopyalandı — sohbete yapıştırabilirsin.</div>
+
+<script>
+document.querySelectorAll('.tpl-choose').forEach(b => {
+    b.addEventListener('click', () => {
+        const label = 'Şablon: ' + b.dataset.name;
+        navigator.clipboard?.writeText(label).catch(()=>{});
+        const toast = document.getElementById('toast');
+        toast.textContent = `"${label}" kopyalandı — sohbete yapıştırabilirsin.`;
+        toast.classList.add('show');
+        setTimeout(()=>toast.classList.remove('show'), 2500);
+    });
+});
+</script>
+</body>
+</html>

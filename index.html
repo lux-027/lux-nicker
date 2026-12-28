@@ -3,578 +3,418 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>luxNicker - Premium Şekilli Nick, Sembol ve Emoji Aracı</title>
-    <meta name="description" content="Lüks ve modern şekilli nick, sembol ve emoji oluşturma aracı">
+    <title>Nick Ned - Premium Şekilli Nick, Sembol ve Emoji Aracı</title>
+    <meta name="description" content="Nick Ned — lüks ve modern şekilli nick, sembol ve emoji oluşturma aracı">
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/images/nickned-icon.png">
 </head>
 <body>
-    <div class="ln-container">
-        <!-- Üst Bar -->
-        <header class="ln-header">
-            <div class="ln-header-content">
-                <div class="ln-brand">
-                    <img src="assets/images/luxnickerlogo.png" alt="luxNicker Logo" class="ln-logo">
-                    <h1 class="ln-logo-text">LUX NİCKER</h1>
-                </div>
-                <nav class="ln-tabs">
-                    <button class="ln-tab-btn" data-tab="home">
-                        <span class="ln-tab-icon">🏠</span>
-                        <span class="ln-tab-text">Ana Sayfa</span>
-                    </button>
-                    <button class="ln-tab-btn" data-tab="styles">
-                        <span class="ln-tab-icon">✏️</span>
-                        <span class="ln-tab-text">Yazı Stilleri</span>
-                    </button>
-                    <button class="ln-tab-btn" data-tab="symbols">
-                        <span class="ln-tab-icon">⚡</span>
-                        <span class="ln-tab-text">Semboller</span>
-                    </button>
-                    <button class="ln-tab-btn" data-tab="emojis">
-                        <span class="ln-tab-icon">✨</span>
-                        <span class="ln-tab-text">Emojiler</span>
-                    </button>
-                    <button class="ln-tab-btn" data-tab="blog">
-                        <span class="ln-tab-icon">📝</span>
-                        <span class="ln-tab-text">Blog</span>
-                    </button>
-                </nav>
+    <div class="ln-shell">
+
+        <!-- Sol Panel (Sidebar) -->
+        <aside class="ln-sidebar">
+            <div class="ln-side-brand">
+                <img src="assets/images/nickned-logo.png" alt="Nick Ned" class="ln-logo ln-logo-lockup">
             </div>
-        </header>
 
-        <!-- Ana İçerik -->
-        <main class="ln-main">
-            <!-- Ana Sayfa -->
-            <section id="home" class="ln-tab-content ln-active">
-                <div class="ln-hero-section">
-                    <h2 class="ln-hero-title">Premium Şekilli Nick Aracı</h2>
-                    <p class="ln-hero-subtitle">Lüks ve modern tasarımla şekilli nick, sembol ve emoji dünyasına adım atın</p>
+            <nav class="ln-side-nav" aria-label="Ana Navigasyon">
+                <button class="ln-tab-btn ln-active" data-tab="home">
+                    <span class="ln-tab-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                    <span class="ln-tab-text">Ana Sayfa</span>
+                </button>
+                <button class="ln-tab-btn" data-tab="styles">
+                    <span class="ln-tab-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+                    <span class="ln-tab-text">Yazı Stilleri</span>
+                </button>
+                <button class="ln-tab-btn" data-tab="symbols">
+                    <span class="ln-tab-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                    <span class="ln-tab-text">Semboller</span>
+                </button>
+                <button class="ln-tab-btn" data-tab="emojis">
+                    <span class="ln-tab-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
+                    <span class="ln-tab-text">Emojiler</span>
+                </button>
+                <button class="ln-tab-btn" data-tab="blog">
+                    <span class="ln-tab-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></span>
+                    <span class="ln-tab-text">Blog</span>
+                </button>
+            </nav>
+
+            <div class="ln-side-foot">
+                <div class="ln-side-stat">
+                    <b id="usage-counter">2843</b>
+                    <span>Toplam kopyalama</span>
                 </div>
+                <div class="ln-side-links">
+                    <a href="gizlilik.html" class="ln-footer-link">Gizlilik</a>
+                    <a href="hakkimizda.html" class="ln-footer-link">Hakkımızda</a>
+                    <a href="kullanim-sartlari.html" class="ln-footer-link">Şartlar</a>
+                    <a href="iletisim.html" class="ln-footer-link">İletişim</a>
+                </div>
+            </div>
+        </aside>
 
-                <!-- Araçlarımızı Keşfedin -->
-                <div class="ln-explore-section">
-                    <h3 class="ln-section-title">Araçlarımızı Keşfedin</h3>
-                    <div class="ln-explore-grid">
-                        <button class="ln-explore-btn" data-tab="styles">
-                            <span class="ln-explore-icon">✏️</span>
-                            <span class="ln-explore-text">Yazı Stilleri</span>
-                        </button>
-                        <button class="ln-explore-btn" data-tab="symbols">
-                            <span class="ln-explore-icon">🌌</span>
-                            <span class="ln-explore-text">Semboller</span>
-                        </button>
-                        <button class="ln-explore-btn" data-tab="emojis">
-                            <span class="ln-explore-icon">😊</span>
-                            <span class="ln-explore-text">Emojiler</span>
-                        </button>
+        <!-- Gövde -->
+        <div class="ln-body">
+
+            <!-- Mobil Üst Bar -->
+            <header class="ln-topbar">
+                <img src="assets/images/nickned-icon.png" alt="Nick Ned Logo" class="ln-topbar-logo">
+                <span class="ln-topbar-title">NICK NED</span>
+                <button class="ln-hamburger-btn" aria-label="Menüyü Aç" aria-expanded="false">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </header>
+
+            <!-- Mobil Menü (Hamburger) -->
+            <nav class="ln-mobile-menu" aria-hidden="true">
+                <div class="ln-mobile-menu-header">
+                    <img src="assets/images/nickned-icon.png" alt="Nick Ned" class="ln-mobile-menu-logo">
+                    <button class="ln-mobile-menu-close" aria-label="Menüyü Kapat">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <div class="ln-mobile-menu-items">
+                    <button class="ln-mobile-menu-item ln-active" data-tab="home">
+                        <span class="ln-mobile-menu-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                        <span class="ln-mobile-menu-text">Ana Sayfa</span>
+                    </button>
+                    <button class="ln-mobile-menu-item" data-tab="styles">
+                        <span class="ln-mobile-menu-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+                        <span class="ln-mobile-menu-text">Yazı Stilleri</span>
+                    </button>
+                    <button class="ln-mobile-menu-item" data-tab="symbols">
+                        <span class="ln-mobile-menu-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                        <span class="ln-mobile-menu-text">Semboller</span>
+                    </button>
+                    <button class="ln-mobile-menu-item" data-tab="emojis">
+                        <span class="ln-mobile-menu-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
+                        <span class="ln-mobile-menu-text">Emojiler</span>
+                    </button>
+                    <button class="ln-mobile-menu-item" data-tab="blog">
+                        <span class="ln-mobile-menu-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></span>
+                        <span class="ln-mobile-menu-text">Blog</span>
+                    </button>
+                </div>
+                <div class="ln-mobile-menu-foot">
+                    <button class="ln-share-btn" id="mobileShareBtn">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                        <span>Paylaş</span>
+                    </button>
+                    <div class="ln-mobile-menu-links">
+                        <a href="gizlilik.html" class="ln-footer-link">Gizlilik</a>
+                        <a href="iletisim.html" class="ln-footer-link">İletişim</a>
                     </div>
                 </div>
+            </nav>
+            <div class="ln-mobile-menu-overlay"></div>
 
-                <!-- Hizmetlerimiz Kartları -->
-                <div class="ln-services-section">
-                    <h3 class="ln-section-title">Hizmetlerimiz</h3>
-                    <div class="ln-services-grid">
-                        <div class="ln-service-card">
-                            <div class="ln-service-icon">⚡</div>
-                            <div class="ln-service-content">
-                                <h4 class="ln-service-title">Hızlı & Pratik</h4>
-                                <p class="ln-service-desc">Saniyeler içinde şekilli nick oluştur, tek tıkla kopyala.</p>
+            <!-- Ana İçerik -->
+            <main class="ln-main">
+                <!-- Ana Sayfa -->
+                <section id="home" class="ln-tab-content ln-active">
+                    <!-- HERO -->
+                    <div class="ln-hero">
+                        <div class="ln-hero-badge"><span class="ln-hero-badge-dot"></span>Premium Nick Stüdyosu</div>
+                        <h2 class="ln-hero-title">Nickini <em>Sanata</em> Dönüştür</h2>
+                        <p class="ln-hero-subtitle">Yüzlerce şekilli yazı stili, nadir sembol ve kategorize emoji — hepsi tek tıkla panonda.</p>
+                        <div class="ln-hero-actions">
+                            <button class="ln-explore-btn ln-cta ln-cta-primary" data-tab="styles">
+                                <span>Nick Oluştur</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                            <button class="ln-explore-btn ln-cta ln-cta-ghost" data-tab="symbols">
+                                <span>Sembolleri Keşfet</span>
+                            </button>
+                        </div>
+                        <div class="ln-hero-samples">
+                            <span class="ln-hero-sample">꧁☬ 𝓛𝓾𝔁 ☬꧂</span>
+                            <span class="ln-hero-sample">★ 𝓝𝓲𝓬𝓴 ★</span>
+                            <span class="ln-hero-sample">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span>
+                            <span class="ln-hero-sample">˚₊· ͟͟͞➳ lux</span>
+                        </div>
+                        <div class="ln-hero-stats">
+                            <div class="ln-hero-stat"><b>100+</b><span>Yazı Stili</span></div>
+                            <div class="ln-hero-stat"><b>500+</b><span>Nadir Sembol</span></div>
+                            <div class="ln-hero-stat"><b>300+</b><span>Kategorize Emoji</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Nasıl Çalışır -->
+                    <div class="ln-steps-section">
+                        <div class="ln-section-head">
+                            <span class="ln-eyebrow">Nasıl Çalışır</span>
+                            <h3 class="ln-section-title">Üç Adımda Hazır</h3>
+                        </div>
+                        <div class="ln-steps-grid">
+                            <div class="ln-step-card">
+                                <div class="ln-step-top">
+                                    <span class="ln-step-number">01</span>
+                                    <div class="ln-step-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+                                </div>
+                                <h4 class="ln-step-title">Nickini Yaz</h4>
+                                <p class="ln-step-desc">Kendi nickini veya dilediğin metni gir — gerisini stüdyo halleder.</p>
+                            </div>
+                            <div class="ln-step-card">
+                                <div class="ln-step-top">
+                                    <span class="ln-step-number">02</span>
+                                    <div class="ln-step-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.375 2.625a3.875 3.875 0 0 0-5.48 0l-8.27 8.27a3.875 3.875 0 0 0 0 5.48 3.875 3.875 0 0 0 5.48 0l8.27-8.27a3.875 3.875 0 0 0 0-5.48z"/><circle cx="7" cy="17" r="2"/></svg></div>
+                                </div>
+                                <h4 class="ln-step-title">Stilini Seç</h4>
+                                <p class="ln-step-desc">Yüzlerce premium stil arasından profiline en çok yakışanı bul.</p>
+                            </div>
+                            <div class="ln-step-card">
+                                <div class="ln-step-top">
+                                    <span class="ln-step-number">03</span>
+                                    <div class="ln-step-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
+                                </div>
+                                <h4 class="ln-step-title">Kopyala & Kullan</h4>
+                                <p class="ln-step-desc">Tek tıkla panoya al; Instagram, Discord, oyun — her yerde kullan.</p>
                             </div>
                         </div>
-                        <div class="ln-service-card">
-                            <div class="ln-service-icon">🎯</div>
-                            <div class="ln-service-content">
-                                <h4 class="ln-service-title">Tek Tıkla Kopyala</h4>
-                                <p class="ln-service-desc">Nickini yaz, beğendiğin stile dokun ve saniyesinde panoya kopyala.</p>
+                    </div>
+
+                    <!-- Stüdyoyu Keşfet -->
+                    <div class="ln-explore-section">
+                        <div class="ln-section-head">
+                            <span class="ln-eyebrow">Araçlar</span>
+                            <h3 class="ln-section-title">Stüdyoyu Keşfet</h3>
+                        </div>
+                        <div class="ln-explore-grid">
+                            <button class="ln-explore-btn ln-explore-card" data-tab="styles">
+                                <div class="ln-explore-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+                                <div class="ln-explore-body">
+                                    <h4 class="ln-explore-title">Yazı Stilleri</h4>
+                                    <p class="ln-explore-desc">100+ premium unicode font ile nickini anında dönüştür.</p>
+                                </div>
+                                <div class="ln-explore-arrow"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+                            </button>
+                            <button class="ln-explore-btn ln-explore-card" data-tab="symbols">
+                                <div class="ln-explore-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+                                <div class="ln-explore-body">
+                                    <h4 class="ln-explore-title">Nadir Semboller</h4>
+                                    <p class="ln-explore-desc">Taçlar, yıldızlar, oklar — profilini süsleyen 500+ estetik sembol.</p>
+                                </div>
+                                <div class="ln-explore-arrow"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+                            </button>
+                            <button class="ln-explore-btn ln-explore-card" data-tab="emojis">
+                                <div class="ln-explore-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+                                <div class="ln-explore-body">
+                                    <h4 class="ln-explore-title">Kategorize Emojiler</h4>
+                                    <p class="ln-explore-desc">Biyografine ve mesajlarına renk katacak seçme emoji koleksiyonu.</p>
+                                </div>
+                                <div class="ln-explore-arrow"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Neden Nick Ned -->
+                    <div class="ln-features-section">
+                        <div class="ln-section-head">
+                            <span class="ln-eyebrow">Ayrıcalıklar</span>
+                            <h3 class="ln-section-title">Neden Nick Ned?</h3>
+                        </div>
+                        <div class="ln-features-grid">
+                            <div class="ln-feature-card">
+                                <div class="ln-feature-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+                                <h4 class="ln-feature-title">Anında Sonuç</h4>
+                                <p class="ln-feature-desc">Yazdığın an tüm stiller gerçek zamanlı üretilir — bekleme yok.</p>
+                            </div>
+                            <div class="ln-feature-card">
+                                <div class="ln-feature-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                                <h4 class="ln-feature-title">Devasa Arşiv</h4>
+                                <p class="ln-feature-desc">100+ yazı stili, 500+ nadir sembol, 300+ kategorize emoji.</p>
+                            </div>
+                            <div class="ln-feature-card">
+                                <div class="ln-feature-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg></div>
+                                <h4 class="ln-feature-title">Tek Tıkla Kopyala</h4>
+                                <p class="ln-feature-desc">Beğendiğine dokun, saniyesinde panoda — ekstra adım yok.</p>
+                            </div>
+                            <div class="ln-feature-card">
+                                <div class="ln-feature-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                                <h4 class="ln-feature-title">Güvenli & Gizli</h4>
+                                <p class="ln-feature-desc">Her şey tarayıcında çalışır — veri toplamaz, kayıt istemez.</p>
+                            </div>
+                            <div class="ln-feature-card">
+                                <div class="ln-feature-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.375 2.625a3.875 3.875 0 0 0-5.48 0l-8.27 8.27a3.875 3.875 0 0 0 0 5.48 3.875 3.875 0 0 0 5.48 0l8.27-8.27a3.875 3.875 0 0 0 0-5.48z"/><circle cx="7" cy="17" r="2"/></svg></div>
+                                <h4 class="ln-feature-title">Sürekli Güncel</h4>
+                                <p class="ln-feature-desc">Trend stiller ve semboller düzenli olarak arşive eklenir.</p>
+                            </div>
+                            <div class="ln-feature-card">
+                                <div class="ln-feature-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+                                <h4 class="ln-feature-title">Her Cihazda</h4>
+                                <p class="ln-feature-desc">Telefon, tablet, masaüstü — her ekranda kusursuz deneyim.</p>
                             </div>
                         </div>
-                        <div class="ln-service-card">
-                            <div class="ln-service-icon">⭐</div>
-                            <div class="ln-service-content">
-                                <h4 class="ln-service-title">Devasa Arşiv</h4>
-                                <p class="ln-service-desc">100'lerce şekilli yazı, özel sembol ve kategorize edilmiş emoji.</p>
+                    </div>
+
+                    <!-- CTA Banner -->
+                    <div class="ln-cta-banner">
+                        <div class="ln-cta-banner-text">
+                            <h3>Profilin Bir Tık Uzağında</h3>
+                            <p>Sıradan nicklerden sıyrıl — stüdyoya gir ve kendi imzanı yarat.</p>
+                        </div>
+                        <button class="ln-explore-btn ln-cta ln-cta-gold" data-tab="styles">
+                            <span>Hemen Başla</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Tab 1: Yazı Stilleri -->
+                <section id="styles" class="ln-tab-content">
+                    <div class="ln-tab-header">
+                        <h2 class="ln-tab-title">Şekilli Nick Oluşturucu</h2>
+                        <p class="ln-tab-desc">İsminizi yazın, onlarca farklı premium stilden dilediğinizi tek tıkla panoya kopyalayın.</p>
+                    </div>
+                    <div class="ln-input-section">
+                        <div class="ln-input-wrapper">
+                            <div class="ln-input-icon"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+                            <input type="text" id="nameInput" class="ln-input" placeholder="Nickinizi buraya yazın..." maxlength="30">
+                        </div>
+                    </div>
+                    <div id="stylesFilter" class="ln-filter-bar" role="tablist" aria-label="Stil Kategorileri">
+                        <!-- JavaScript ile doldurulacak -->
+                    </div>
+                    <div id="stylesGrid" class="ln-grid">
+                        <!-- JavaScript ile dinamik doldurulacak -->
+                    </div>
+                </section>
+
+                <!-- Tab 2: Semboller -->
+                <section id="symbols" class="ln-tab-content">
+                    <div class="ln-tab-header">
+                        <h2 class="ln-tab-title">Özel Semboller Arşivi</h2>
+                        <p class="ln-tab-desc">Instagram, Discord ve oyun profillerinizi süslemek için özenle seçilmiş, nadir ve estetik semboller.</p>
+                    </div>
+                    <div id="symbolsContainer" class="ln-categories">
+                        <!-- JavaScript ile dinamik doldurulacak -->
+                    </div>
+                </section>
+
+                <!-- Tab 3: Emojiler -->
+                <section id="emojis" class="ln-tab-content">
+                    <div class="ln-tab-header">
+                        <h2 class="ln-tab-title">Kategorize Emojiler</h2>
+                        <p class="ln-tab-desc">Mesajlarınızı ve biyografilerinizi renklendirecek en popüler emojiler tek tık uzağınızda.</p>
+                    </div>
+                    <div id="emojisContainer" class="ln-categories">
+                        <!-- JavaScript ile dinamik doldurulacak -->
+                    </div>
+                </section>
+
+                <!-- Tab 4: Blog -->
+                <section id="blog" class="ln-tab-content">
+                    <div class="ln-tab-header">
+                        <h2 class="ln-tab-title">Nick Ned Blog</h2>
+                        <p class="ln-tab-desc">Şekilli nick kullanımı, trendler ve ipuçları hakkında en güncel yazılar.</p>
+                    </div>
+                    <div class="ln-blog-container">
+                        <div class="ln-blog-grid">
+                            <article class="ln-blog-card">
+                                <div class="ln-blog-image">
+                                    <img src="assets/images/blog/trendler.svg" alt="Blog Görseli">
+                                </div>
+                                <div class="ln-blog-content">
+                                    <div class="ln-blog-meta">
+                                        <span class="ln-blog-date">15 Mart 2026</span>
+                                        <span class="ln-blog-category">Trendler</span>
+                                    </div>
+                                    <h3 class="ln-blog-title">2026'da En Popüler Şekilli Nick Stilleri</h3>
+                                    <p class="ln-blog-excerpt">Instagram ve Discord profillerinde bu yıl en çok tercih edilen yazı stilleri ve kullanım ipuçları...</p>
+                                    <a href="#" class="ln-blog-read-more" onclick="handleBlogReadMore(event, '2026-populer-nick-stilleri')">Devamını Oku →</a>
+                                </div>
+                            </article>
+
+                            <article class="ln-blog-card">
+                                <div class="ln-blog-image">
+                                    <img src="assets/images/blog/ipuclari.svg" alt="Blog Görseli">
+                                </div>
+                                <div class="ln-blog-content">
+                                    <div class="ln-blog-meta">
+                                        <span class="ln-blog-date">12 Mart 2026</span>
+                                        <span class="ln-blog-category">İpuçları</span>
+                                    </div>
+                                    <h3 class="ln-blog-title">Sembollerle Profilinizi Özelleştirin</h3>
+                                    <p class="ln-blog-excerpt">Nadir semboller ve özel karakterlerle sosyal medya hesabınızı nasıl benzersiz hale getirebilirsiniz...</p>
+                                    <a href="#" class="ln-blog-read-more" onclick="handleBlogReadMore(event, 'sembollerle-profili-ozellestir')">Devamını Oku →</a>
+                                </div>
+                            </article>
+
+                            <article class="ln-blog-card">
+                                <div class="ln-blog-image">
+                                    <img src="assets/images/blog/rehber.svg" alt="Blog Görseli">
+                                </div>
+                                <div class="ln-blog-content">
+                                    <div class="ln-blog-meta">
+                                        <span class="ln-blog-date">8 Mart 2026</span>
+                                        <span class="ln-blog-category">Rehber</span>
+                                    </div>
+                                    <h3 class="ln-blog-title">Emoji Kullanımının Psikolojisi</h3>
+                                    <p class="ln-blog-excerpt">Emojilerin iletişim üzerindeki etkisi ve doğru kullanım stratejileri hakkında bilmeniz gerekenler...</p>
+                                    <a href="#" class="ln-blog-read-more" onclick="handleBlogReadMore(event, 'emoji-kullanim-psikolojisi')">Devamını Oku →</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Footer -->
+            <footer class="ln-footer">
+                <div class="ln-footer-container">
+                    <div class="ln-footer-section ln-footer-left">
+                        <div class="ln-footer-brand">
+                            <div class="ln-footer-logo">
+                                <img src="assets/images/nickned-icon.png" alt="Nick Ned Logo">
+                            </div>
+                            <h2 class="ln-footer-logo-text">NICK NED</h2>
+                        </div>
+                        <p class="ln-footer-description">
+                            Sosyal medya profilleriniz için premium şekilli yazı ve sembol servisi.
+                        </p>
+                        <div class="ln-footer-stats">
+                            <div class="ln-stats-box">
+                                <div class="ln-stats-icon">↑</div>
+                                <div class="ln-stats-content">
+                                    <div class="ln-stats-title">Toplam Nick Kullanımı</div>
+                                    <div class="ln-stats-number">2843+</div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </section>
-
-            <!-- Emoji Test Section (for debugging emoji rendering) -->
-            <section id="emoji-test" class="ln-tab-content">
-                <div class="ln-tab-header">
-                    <h2 class="ln-tab-title">Emoji Test</h2>
-                    <p class="ln-tab-desc">Aşağıdaki listede kare/soru işareti çıkan emojileri kontrol et.</p>
-                </div>
-                <div class="emoji-grid">
-😀
-😃
-😄
-😁
-😆
-😅
-🤣
-😂
-🙂
-🙃
-😉
-😊
-😇
-🥰
-😍
-🤩
-😘
-😗
-😚
-😙
-😋
-😛
-😜
-🤪
-😝
-🤑
-🤗
-🤭
-🤫
-🤔
-🤐
-🤨
-😐
-😑
-😶
-😏
-😒
-🙄
-😬
-🤥
-😌
-😔
-😪
-🤤
-😴
-😷
-🤒
-🤕
-🤢
-🤮
-🤧
-🥵
-🥶
-🥴
-😵
-🤯
-🤠
-🥳
-😎
-🤓
-🧐
-😕
-😟
-🙁
-😮
-😯
-😲
-😳
-🥺
-😦
-😧
-😨
-😰
-😥
-😢
-😭
-😱
-😖
-😣
-😞
-😓
-😩
-😫
-🥱
-😤
-😡
-😠
-🤬
-😈
-👿
-💀
-💩
-🤡
-👹
-👺
-👻
-👽
-👾
-🤖
-Kalpler
-🧡
-💛
-💚
-💙
-💜
-🖤
-🤍
-🤎
-🩷
-🩵
-🩶
-💔
-💕
-💞
-💓
-💗
-💖
-💘
-💝
-💟
-❤️‍🔥
-❤️‍🩹
-🫀
-🫶
-💋
-💌
-💏
-💑
-😍
-🥰
-😘
-İnsanlar
-👋
-🤚
-🖐
-✋
-🖖
-👌
-🤌
-🤏
-🤞
-🤟
-🤘
-🤙
-👈
-👉
-👆
-👇
-👍
-👎
-✊
-👊
-🤛
-🤜
-👏
-🙌
-👐
-🤲
-🙏
-🤝
-💪
-🦾
-🦿
-🦵
-🦶
-👂
-🦻
-👃
-🧠
-🫀
-🫁
-🦷
-🦴
-👀
-👁
-👅
-👄
-👶
-🧒
-👦
-👧
-🧑
-👱
-👨
-🧔
-👩
-🧓
-👴
-👵
-🙍
-🙎
-🙅
-🙆
-💁
-🙋
-🧏
-🙇
-🤦
-🤷
-👨‍⚕️
-👩‍⚕️
-👨‍🎓
-👩‍🎓
-👨‍🏫
-👩‍🏫
-👨‍⚖️
-👩‍⚖️
-👨‍🌾
-👩‍🌾
-👨‍🍳
-👩‍🍳
-👨‍🔧
-👩‍🔧
-👨‍🏭
-👩‍🏭
-👨‍💼
-👩‍💼
-👨‍🔬
-👩‍🔬
-👨‍💻
-👩‍💻
-👨‍🎤
-👩‍🎤
-👨‍🎨
-👩‍🎨
-👨‍✈️
-👩‍✈️
-👨‍🚀
-👩‍🚀
-👨‍⚗️
-👩‍⚗️
-🤴
-👸
-👳
-👲
-🧕
-🤵
-👰
-🤰
-🤱
-👼
-🎅
-🤶
-🦸
-🦹
-🧙
-🧚
-🧛
-🧜
-🧝
-🧞
-🧟
-💆
-💇
-🚶
-🧍
-🧎
-🧑‍🦯
-🧑‍🦼
-🧑‍🦽
-🏃
-💃
-🕺
-🕴
-👯
-🧖
-🧗
-🤺
-🏇
-⛷
-🏂
-🏌
-🏄
-🚣
-🏊
-⛹
-🏋
-🚴
-🚵
-🤸
-🤼
-🤽
-🤾
-🤹
-🧘
-🛀
-🛌
-🧑‍🤝‍🧑
-👭
-👫
-👬
-💏
-💑
-👪
-🗨
-👨‍👩‍👦
-👨‍👩‍👧
-👨‍👩‍👧‍👦
-👨‍👦
-👨‍👧
-👩‍👦
-👩‍👧
-👨‍👨‍👦
-👨‍👨‍👧
-👩‍👩‍👦
-👩‍👩‍👧
-👨‍👦‍👦
-👨‍👧‍👧
-👩‍👦‍👦
-👩‍👧‍👧
-... (truncated for brevity in file)
-                </div>
-            </section>
-
-            <!-- Tab 1: Yazı Stilleri -->
-            <section id="styles" class="ln-tab-content">
-                <div class="ln-tab-header">
-                    <h2 class="ln-tab-title">Şekilli Nick Oluşturucu</h2>
-                    <p class="ln-tab-desc">İsminizi yazın, onlarca farklı premium stilden dilediğinizi tek tıkla panoya kopyalayın.</p>
-                </div>
-                <div class="ln-input-section">
-                    <div class="ln-input-wrapper">
-                        <div class="ln-input-icon">✏️</div>
-                        <input type="text" id="nameInput" class="ln-input" placeholder="Nickinizi buraya yazın..." maxlength="30">
+                    <div class="ln-footer-section ln-footer-middle">
+                        <h4 class="ln-footer-heading">Hızlı Linkler</h4>
+                        <nav class="ln-footer-nav">
+                            <a href="#" class="ln-footer-link" data-tab="styles">Yazı Stilleri</a>
+                            <a href="#" class="ln-footer-link" data-tab="symbols">Semboller</a>
+                            <a href="#" class="ln-footer-link" data-tab="emojis">Emojiler</a>
+                            <a href="#" class="ln-footer-link" data-tab="blog">Blog</a>
+                        </nav>
+                    </div>
+                    <div class="ln-footer-section ln-footer-right">
+                        <h4 class="ln-footer-heading">Yasal</h4>
+                        <nav class="ln-footer-nav">
+                            <a href="gizlilik.html" class="ln-footer-link">Gizlilik Politikası</a>
+                            <a href="hakkimizda.html" class="ln-footer-link">Hakkımızda</a>
+                            <a href="kullanim-sartlari.html" class="ln-footer-link">Kullanım Şartları</a>
+                            <a href="iletisim.html" class="ln-footer-link">İletişim</a>
+                        </nav>
                     </div>
                 </div>
-                <div id="stylesGrid" class="ln-grid">
-                    <!-- JavaScript ile dinamik doldurulacak -->
-                </div>
-            </section>
-
-            <!-- Tab 2: Semboller -->
-            <section id="symbols" class="ln-tab-content">
-                <div class="ln-tab-header">
-                    <h2 class="ln-tab-title">Özel Semboller Arşivi</h2>
-                    <p class="ln-tab-desc">Instagram, Discord ve oyun profillerinizi süslemek için özenle seçilmiş, nadir ve estetik semboller.</p>
-                </div>
-                <div id="symbolsContainer" class="ln-categories">
-                    <!-- JavaScript ile dinamik doldurulacak -->
-                </div>
-            </section>
-
-            <!-- Tab 3: Emojiler -->
-            <section id="emojis" class="ln-tab-content">
-                <div class="ln-tab-header">
-                    <h2 class="ln-tab-title">Kategorize Emojiler</h2>
-                    <p class="ln-tab-desc">Mesajlarınızı ve biyografilerinizi renklendirecek en popüler emojiler tek tık uzağınızda.</p>
-                </div>
-                <div id="emojisContainer" class="ln-categories">
-                    <!-- JavaScript ile dinamik doldurulacak -->
-                </div>
-            </section>
-
-            <!-- Tab 4: Blog -->
-            <section id="blog" class="ln-tab-content">
-                <div class="ln-tab-header">
-                    <h2 class="ln-tab-title">LuxNicker Blog</h2>
-                    <p class="ln-tab-desc">Şekilli nick kullanımı, trendler ve ipuçları hakkında en güncel yazılar.</p>
-                </div>
-                <div class="ln-blog-container">
-                    <div class="ln-blog-grid">
-                        <article class="ln-blog-card">
-                            <div class="ln-blog-image">
-                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23a035ff;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%236a1b9a;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='250' fill='url(%23grad1)' /%3E%3Ctext x='200' y='125' font-family='Arial' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'%3E📝 Trendler%3C/text%3E%3C/svg%3E" alt="Blog Görseli">
-                            </div>
-                            <div class="ln-blog-content">
-                                <div class="ln-blog-meta">
-                                    <span class="ln-blog-date">15 Mart 2026</span>
-                                    <span class="ln-blog-category">Trendler</span>
-                                </div>
-                                <h3 class="ln-blog-title">2026'da En Popüler Şekilli Nick Stilleri</h3>
-                                <p class="ln-blog-excerpt">Instagram ve Discord profillerinde bu yıl en çok tercih edilen yazı stilleri ve kullanım ipuçları...</p>
-                                <a href="#" class="ln-blog-read-more" onclick="handleBlogReadMore(event, '2026-populer-nick-stilleri')">Devamını Oku →</a>
-                            </div>
-                        </article>
-                        
-                        <article class="ln-blog-card">
-                            <div class="ln-blog-image">
-                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Cdefs%3E%3ClinearGradient id='grad2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23cb20ff;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%238217ff;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='250' fill='url(%23grad2)' /%3E%3Ctext x='200' y='125' font-family='Arial' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'%3E💡 İpuçları%3C/text%3E%3C/svg%3E" alt="Blog Görseli">
-                            </div>
-                            <div class="ln-blog-content">
-                                <div class="ln-blog-meta">
-                                    <span class="ln-blog-date">12 Mart 2026</span>
-                                    <span class="ln-blog-category">İpuçları</span>
-                                </div>
-                                <h3 class="ln-blog-title">Sembollerle Profilinizi Özelleştirin</h3>
-                                <p class="ln-blog-excerpt">Nadir semboller ve özel karakterlerle sosyal medya hesabınızı nasıl benzersiz hale getirebilirsiniz...</p>
-                                <a href="#" class="ln-blog-read-more" onclick="handleBlogReadMore(event, 'sembollerle-profili-ozellestir')">Devamını Oku →</a>
-                            </div>
-                        </article>
-                        
-                        <article class="ln-blog-card">
-                            <div class="ln-blog-image">
-                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Cdefs%3E%3ClinearGradient id='grad3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23b045ff;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%237a2baa;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='250' fill='url(%23grad3)' /%3E%3Ctext x='200' y='125' font-family='Arial' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'%3E📚 Rehber%3C/text%3E%3C/svg%3E" alt="Blog Görseli">
-                            </div>
-                            <div class="ln-blog-content">
-                                <div class="ln-blog-meta">
-                                    <span class="ln-blog-date">8 Mart 2026</span>
-                                    <span class="ln-blog-category">Rehber</span>
-                                </div>
-                                <h3 class="ln-blog-title">Emoji Kullanımının Psikolojisi</h3>
-                                <p class="ln-blog-excerpt">Emojilerin iletişim üzerindeki etkisi ve doğru kullanım stratejileri hakkında bilmeniz gerekenler...</p>
-                                <a href="#" class="ln-blog-read-more" onclick="handleBlogReadMore(event, 'emoji-kullanim-psikolojisi')">Devamını Oku →</a>
-                            </div>
-                        </article>
+                <div class="ln-footer-bottom">
+                    <div class="ln-footer-bottom-content">
+                        <p>© 2026 Nick Ned. Tüm hakları saklıdır.</p>
+                        <span class="ln-footer-credit"><strong>NedStudio</strong> | Digital Agency tarafından üretildi</span>
                     </div>
                 </div>
-            </section>
-        </main>
+            </footer>
+        </div>
 
         <!-- Bildirim Alanı -->
         <div id="toast" class="ln-toast">
             <span class="ln-toast-text">Kopyalandı! ✅</span>
         </div>
-        
-        <!-- Alt Bar -->
-        <footer class="ln-footer">
-            <div class="ln-footer-container">
-                <!-- Sol Bölüm: Logo ve İstatistik -->
-                <div class="ln-footer-section ln-footer-left">
-                    <div class="ln-footer-brand">
-                        <div class="ln-footer-logo">
-                            <img src="assets/images/luxnickerlogo.png" alt="LuxNicker Logo">
-                        </div>
-                        <h2 class="ln-footer-logo-text">LUX NİCKER</h2>
-                    </div>
-                    <p class="ln-footer-description">
-                        Sosyal medya profilleriniz için premium şekilli yazı ve sembol servisi.
-                    </p>
-                    <div class="ln-footer-stats">
-                        <div class="ln-stats-box">
-                            <div class="ln-stats-icon">↑</div>
-                            <div class="ln-stats-content">
-                                <div class="ln-stats-title">Toplam Nick Kullanımı</div>
-                                <div class="ln-stats-number" id="usage-counter">2843</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Orta Bölüm: Hızlı Linkler -->
-                <div class="ln-footer-section ln-footer-middle">
-                    <h4 class="ln-footer-heading">Hızlı Linkler</h4>
-                    <nav class="ln-footer-nav">
-                        <a href="#" class="ln-footer-link" data-tab="styles">Yazı Stilleri</a>
-                        <a href="#" class="ln-footer-link" data-tab="symbols">Semboller</a>
-                        <a href="#" class="ln-footer-link" data-tab="emojis">Emojiler</a>
-                        <a href="#" class="ln-footer-link" data-tab="blog">Blog</a>
-                    </nav>
-                </div>
-                
-                <!-- Sağ Bölüm: Yasal -->
-                <div class="ln-footer-section ln-footer-right">
-                    <h4 class="ln-footer-heading">Yasal</h4>
-                    <nav class="ln-footer-nav">
-                        <a href="gizlilik.html" class="ln-footer-link">Gizlilik Politikası</a>
-                        <a href="hakkimizda.html" class="ln-footer-link">Hakkımızda</a>
-                        <a href="kullanim-sartlari.html" class="ln-footer-link">Kullanım Şartları</a>
-                        <a href="iletisim.html" class="ln-footer-link">İletişim</a>
-                    </nav>
-                </div>
-            </div>
-            
-            <!-- En Alt Bant -->
-            <div class="ln-footer-bottom">
-                <div class="ln-footer-bottom-content">
-                    <p>© 2026 LuxNicker. Tüm hakları saklıdır.</p>
-                </div>
-            </div>
-        </footer>
     </div>
 
     <script src="https://twemoji.maxcdn.com/v/latest/twemoji.min.js" crossorigin="anonymous"></script>

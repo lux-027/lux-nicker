@@ -1,5 +1,5 @@
 {
-  "name": "luxnicker",
+  "name": "nickned",
   "version": "1.0.0",
   "description": "Premium Şekilli Nick, Sembol ve Emoji Aracı",
   "main": "index.html",
@@ -16,7 +16,7 @@
     "unicode",
     "generator"
   ],
-  "author": "luxNicker",
+  "author": "NickNed",
   "license": "MIT",
   "devDependencies": {
     "vite": "^5.1.4"

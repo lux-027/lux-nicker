@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nick Ned — Panel × Tema Seçimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family:'Inter',-apple-system,sans-serif;
+    background:#07080B;
+    color:#E8EAF0;
+    min-height:100vh;
+    padding:44px 24px 90px;
+}
+.page-head { max-width:1400px; margin:0 auto 42px; text-align:center; }
+.page-head h1 { font-family:'Sora',sans-serif; font-size:36px; font-weight:800; letter-spacing:-.5px; }
+.page-head h1 span { background:linear-gradient(90deg,#E4E9F2,#8A94AC); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.page-head p { color:#8A92A6; margin-top:12px; font-size:15px; max-width:680px; margin-left:auto; margin-right:auto; line-height:1.65; }
+.page-head p b { color:#C7CEDE; }
+.step-note { display:inline-block; margin-top:16px; font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#B9C4D8; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); padding:8px 18px; border-radius:99px; }
+
+.grid { max-width:1400px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(560px,1fr)); gap:36px; }
+@media (max-width:620px){ .grid{grid-template-columns:1fr;} }
+
+.tpl { display:flex; flex-direction:column; gap:14px; }
+.tpl-head { display:flex; align-items:baseline; gap:12px; }
+.tpl-num { font-family:'Sora',sans-serif; font-size:13px; font-weight:800; color:#8A92A6; letter-spacing:1px; }
+.tpl-name { font-family:'Sora',sans-serif; font-size:22px; font-weight:800; color:#F2F4F8; }
+.tpl-vibe { font-size:12px; font-weight:600; color:#7A8398; margin-left:auto; }
+.tpl-desc { font-size:13px; color:#98A0B4; line-height:1.6; }
+.tpl-desc b { color:#C7CEDE; }
+
+/* ============ THEME MOCK — Panel layout ============ */
+.mock {
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:18px;
+    height:340px;
+    overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.55);
+    display:flex;
+    transition:transform .25s, border-color .25s;
+    color:var(--text);
+}
+.tpl:hover .mock { transform:translateY(-4px); border-color:var(--acc); }
+
+.mk { font-family:"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji","Noto Sans","Arial Unicode MS",sans-serif; }
+
+/* sidebar */
+.t-side {
+    width:30%;
+    border-right:1px solid var(--border);
+    padding:14px 12px;
+    display:flex; flex-direction:column; gap:5px;
+    background:var(--surface);
+}
+.t-brand { display:flex; align-items:center; gap:8px; padding:2px 4px 14px; }
+.t-dot { width:20px; height:20px; border-radius:7px; background:linear-gradient(135deg,var(--acc),var(--acc2)); display:flex; align-items:center; justify-content:center; font-size:10px; color:var(--btn-text); flex-shrink:0; }
+.t-logo { font-family:'Sora',sans-serif; font-size:11px; font-weight:800; letter-spacing:1.2px; }
+.t-item { display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:9px; font-size:10px; font-weight:600; color:var(--muted); }
+.t-item i { width:16px; height:16px; border-radius:5px; background:var(--icon-bg); flex-shrink:0; font-style:normal; font-size:9px; display:flex; align-items:center; justify-content:center; color:var(--muted); }
+.t-item.on { background:var(--active-bg); color:var(--text); }
+.t-item.on i { background:var(--acc); color:var(--btn-text); }
+.t-spacer { flex:1; }
+.t-stat { padding:10px 11px; border-radius:10px; background:var(--surface); border:1px solid var(--border); font-size:8.5px; color:var(--muted); }
+.t-stat b { display:block; font-size:14px; color:var(--acc); font-family:'Sora',sans-serif; }
+
+/* main */
+.t-main { flex:1; padding:14px 16px; display:flex; flex-direction:column; gap:11px; overflow:hidden; }
+.t-head { display:flex; align-items:center; justify-content:space-between; }
+.t-head h4 { font-family:'Sora',sans-serif; font-size:13px; font-weight:800; }
+.t-chip { font-size:8.5px; font-weight:700; color:var(--acc2); padding:4px 10px; border-radius:99px; border:1px solid var(--chip-border); background:var(--chip-bg); }
+.t-input { height:36px; border-radius:11px; background:var(--input-bg); border:1px solid var(--border); display:flex; align-items:center; padding:0 13px; gap:8px; font-size:10.5px; color:var(--muted); }
+.t-input .ic { color:var(--acc); font-size:11px; }
+.t-input .go { margin-left:auto; font-size:9px; font-weight:700; color:var(--btn-text); background:var(--acc); padding:5px 12px; border-radius:7px; }
+.t-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.t-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:11px 12px; display:flex; flex-direction:column; gap:8px; }
+.t-card .top { display:flex; justify-content:space-between; align-items:center; }
+.t-tag { font-size:7.5px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; color:var(--acc2); }
+.t-copy { font-size:8.5px; font-weight:700; color:var(--btn-text); background:var(--acc); padding:4px 10px; border-radius:6px; }
+.t-nick { font-size:13px; color:var(--text); }
+
+/* footer */
+.tpl-foot { display:flex; align-items:center; gap:12px; }
+.tpl-best { font-size:11.5px; color:#6E7790; flex:1; }
+.tpl-best b { color:#AEB6C8; }
+.tpl-choose { font-size:12.5px; font-weight:800; padding:10px 20px; border-radius:11px; border:none; cursor:pointer; background:#E4E9F2; color:#10131B; }
+.tpl-choose:hover { filter:brightness(1.12); }
+
+/* palettes */
+.tpl .pal { display:flex; gap:6px; align-items:center; font-size:10.5px; color:#7A8398; }
+.tpl .pal i { width:16px; height:16px; border-radius:5px; border:1px solid rgba(255,255,255,.15); }
+
+#toast { position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(80px); background:#fff; color:#000; font-size:13px; font-weight:700; padding:12px 22px; border-radius:99px; transition:transform .3s ease; z-index:99; }
+#toast.show { transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+    <h1>PANEL × <span>TEMA</span></h1>
+    <p>Şablon seçildi: <b>Panel</b> (yan menülü uygulama düzeni). Şimdi renk temasını seç — her kart Panel yapısının gerçek görünümünü o paletle gösteriyor.</p>
+    <div class="step-note">Adım 2 / 2 — Tema rengini seç</div>
+</div>
+
+<div class="grid">
+
+    <!-- 1. NEON DECADE -->
+    <div class="tpl" style="--bg:#04050A; --surface:#0A0F18; --border:#1B2536; --text:#F4F7F4; --muted:#93A0B8; --acc:#D3F51D; --acc2:#4A86FF; --btn-text:#04050A; --icon-bg:#121A2B; --active-bg:#141E33; --input-bg:#0A0F18; --chip-bg:rgba(74,134,255,.1); --chip-border:rgba(74,134,255,.35);">
+        <div class="tpl-head"><span class="tpl-num">TEMA 01</span><span class="tpl-name">Neon Decade</span><span class="tpl-vibe">Mevcut — sokak neonu</span></div>
+        <div class="mock">
+            <div class="t-side">
+                <div class="t-brand"><div class="t-dot">✦</div><div class="t-logo">LUX</div></div>
+                <div class="t-item on"><i>⌂</i>Ana Sayfa</div>
+                <div class="t-item"><i>✎</i>Yazı Stilleri</div>
+                <div class="t-item"><i>⚡</i>Semboller</div>
+                <div class="t-item"><i>☺</i>Emojiler</div>
+                <div class="t-item"><i>▤</i>Blog</div>
+                <div class="t-spacer"></div>
+                <div class="t-stat"><b>2.843</b>Toplam kopyalama</div>
+            </div>
+            <div class="t-main">
+                <div class="t-head"><h4>Şekilli Nick Oluşturucu</h4><span class="t-chip">124 stil</span></div>
+                <div class="t-input"><span class="ic">✎</span> Nickinizi yazın…<span class="go">Üret →</span></div>
+                <div class="t-grid">
+                    <div class="t-card"><div class="top"><span class="t-tag">Süslü</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">꧁☬ 𝓛𝓾𝔁 ☬꧂</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Gotik</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Yıldız</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">★ 𝓝𝓲𝓬𝓴 ★</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Çift</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">𝕃𝕦𝕩 ℕ𝕚𝕔𝕜</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="pal"><i style="background:#04050A"></i><i style="background:#D3F51D"></i><i style="background:#4A86FF"></i><span>gece siyahı · neon yeşil · kobalt</span></div>
+        <div class="tpl-desc">Enerjik, gamer dostu. Neon CTA'lar + kobalt linkler — ekranda en çok dikkat çeken kombinasyon.</div>
+        <div class="tpl-foot"><span class="tpl-best"><b>Mevcut tema</b> — beğeniyorsan seç yeter</span><button class="tpl-choose" data-name="Neon Decade">Bu Temayı Seç</button></div>
+    </div>
+
+    <!-- 2. OBSIDIAN GOLD -->
+    <div class="tpl" style="--bg:#0B0D12; --surface:#12151C; --border:#23282F; --text:#F3F0E6; --muted:#8B93A7; --acc:#E8B84B; --acc2:#C9CFDB; --btn-text:#12151C; --icon-bg:#1A1E26; --active-bg:#1E222C; --input-bg:#0E1117; --chip-bg:rgba(232,184,75,.08); --chip-border:rgba(232,184,75,.3);">
+        <div class="tpl-head"><span class="tpl-num">TEMA 02</span><span class="tpl-name">Obsidian Gold</span><span class="tpl-vibe">Klasik gece lüksü</span></div>
+        <div class="mock">
+            <div class="t-side">
+                <div class="t-brand"><div class="t-dot">✦</div><div class="t-logo">LUX</div></div>
+                <div class="t-item on"><i>⌂</i>Ana Sayfa</div>
+                <div class="t-item"><i>✎</i>Yazı Stilleri</div>
+                <div class="t-item"><i>⚡</i>Semboller</div>
+                <div class="t-item"><i>☺</i>Emojiler</div>
+                <div class="t-item"><i>▤</i>Blog</div>
+                <div class="t-spacer"></div>
+                <div class="t-stat"><b>2.843</b>Toplam kopyalama</div>
+            </div>
+            <div class="t-main">
+                <div class="t-head"><h4>Şekilli Nick Oluşturucu</h4><span class="t-chip">124 stil</span></div>
+                <div class="t-input"><span class="ic">✎</span> Nickinizi yazın…<span class="go">Üret →</span></div>
+                <div class="t-grid">
+                    <div class="t-card"><div class="top"><span class="t-tag">Süslü</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">꧁☬ 𝓛𝓾𝔁 ☬꧂</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Gotik</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Yıldız</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">★ 𝓝𝓲𝓬𝓴 ★</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Çift</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">𝕃𝕦𝕩 ℕ𝕚𝕔𝕜</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="pal"><i style="background:#0B0D12"></i><i style="background:#E8B84B"></i><i style="background:#8B93A7"></i><span>obsidian · altın · gümüş</span></div>
+        <div class="tpl-desc">Sıcak, klasik lüks. Altın butonlar siyah zeminde "premium" algısını en güçlü veren palet.</div>
+        <div class="tpl-foot"><span class="tpl-best"><b>En iyi:</b> sofistike marka hissi</span><button class="tpl-choose" data-name="Obsidian Gold">Bu Temayı Seç</button></div>
+    </div>
+
+    <!-- 3. ROYAL VIOLET -->
+    <div class="tpl" style="--bg:#0D0A1C; --surface:#151130; --border:#272048; --text:#F2F0FF; --muted:#9B93C2; --acc:#8B5CF6; --acc2:#22D3EE; --btn-text:#FFFFFF; --icon-bg:#1D1740; --active-bg:#221C4A; --input-bg:#100C24; --chip-bg:rgba(34,211,238,.08); --chip-border:rgba(34,211,238,.35);">
+        <div class="tpl-head"><span class="tpl-num">TEMA 03</span><span class="tpl-name">Royal Violet</span><span class="tpl-vibe">Mor galaksi · gamer</span></div>
+        <div class="mock">
+            <div class="t-side">
+                <div class="t-brand"><div class="t-dot">✦</div><div class="t-logo">LUX</div></div>
+                <div class="t-item on"><i>⌂</i>Ana Sayfa</div>
+                <div class="t-item"><i>✎</i>Yazı Stilleri</div>
+                <div class="t-item"><i>⚡</i>Semboller</div>
+                <div class="t-item"><i>☺</i>Emojiler</div>
+                <div class="t-item"><i>▤</i>Blog</div>
+                <div class="t-spacer"></div>
+                <div class="t-stat"><b>2.843</b>Toplam kopyalama</div>
+            </div>
+            <div class="t-main">
+                <div class="t-head"><h4>Şekilli Nick Oluşturucu</h4><span class="t-chip">124 stil</span></div>
+                <div class="t-input"><span class="ic">✎</span> Nickinizi yazın…<span class="go">Üret →</span></div>
+                <div class="t-grid">
+                    <div class="t-card"><div class="top"><span class="t-tag">Süslü</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">꧁☬ 𝓛𝓾𝔁 ☬꧂</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Gotik</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Yıldız</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">★ 𝓝𝓲𝓬𝓴 ★</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Çift</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">𝕃𝕦𝕩 ℕ𝕚𝕔𝕜</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="pal"><i style="background:#0D0A1C"></i><i style="background:#8B5CF6"></i><i style="background:#22D3EE"></i><span>derin lacivert · mor · cyan</span></div>
+        <div class="tpl-desc">Discord/Twitch estetiği. Mor vurgular + cyan detaylar — genç kitleye en yakın duran modern palet.</div>
+        <div class="tpl-foot"><span class="tpl-best"><b>En iyi:</b> genç, enerjik ama şık</span><button class="tpl-choose" data-name="Royal Violet">Bu Temayı Seç</button></div>
+    </div>
+
+    <!-- 4. EMERALD NOIR -->
+    <div class="tpl" style="--bg:#071311; --surface:#0C1D1A; --border:#1B332E; --text:#ECF7F3; --muted:#8BA99F; --acc:#2DD4A7; --acc2:#F0C75E; --btn-text:#052018; --icon-bg:#122824; --active-bg:#14302B; --input-bg:#091816; --chip-bg:rgba(240,199,94,.08); --chip-border:rgba(240,199,94,.3);">
+        <div class="tpl-head"><span class="tpl-num">TEMA 04</span><span class="tpl-name">Emerald Noir</span><span class="tpl-vibe">Zümrüt gece</span></div>
+        <div class="mock">
+            <div class="t-side">
+                <div class="t-brand"><div class="t-dot">✦</div><div class="t-logo">LUX</div></div>
+                <div class="t-item on"><i>⌂</i>Ana Sayfa</div>
+                <div class="t-item"><i>✎</i>Yazı Stilleri</div>
+                <div class="t-item"><i>⚡</i>Semboller</div>
+                <div class="t-item"><i>☺</i>Emojiler</div>
+                <div class="t-item"><i>▤</i>Blog</div>
+                <div class="t-spacer"></div>
+                <div class="t-stat"><b>2.843</b>Toplam kopyalama</div>
+            </div>
+            <div class="t-main">
+                <div class="t-head"><h4>Şekilli Nick Oluşturucu</h4><span class="t-chip">124 stil</span></div>
+                <div class="t-input"><span class="ic">✎</span> Nickinizi yazın…<span class="go">Üret →</span></div>
+                <div class="t-grid">
+                    <div class="t-card"><div class="top"><span class="t-tag">Süslü</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">꧁☬ 𝓛𝓾𝔁 ☬꧂</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Gotik</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Yıldız</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">★ 𝓝𝓲𝓬𝓴 ★</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Çift</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">𝕃𝕦𝕩 ℕ𝕚𝕔𝕜</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="pal"><i style="background:#071311"></i><i style="background:#2DD4A7"></i><i style="background:#F0C75E"></i><span>noir yeşil · zümrüt · şampanya</span></div>
+        <div class="tpl-desc">Doğal ama lüks. Zümrüt butonlar + şampanya detaylar — gözü yormayan sofistike koyu.</div>
+        <div class="tpl-foot"><span class="tpl-best"><b>En iyi:</b> sakin ama premium duruş</span><button class="tpl-choose" data-name="Emerald Noir">Bu Temayı Seç</button></div>
+    </div>
+
+    <!-- 5. DEEP OCEAN -->
+    <div class="tpl" style="--bg:#030B1A; --surface:#0A1428; --border:#1A2B4A; --text:#EDF4FF; --muted:#8CA3C8; --acc:#38BDF8; --acc2:#818CF8; --btn-text:#031525; --icon-bg:#101E3A; --active-bg:#14264A; --input-bg:#071022; --chip-bg:rgba(129,140,248,.1); --chip-border:rgba(129,140,248,.4);">
+        <div class="tpl-head"><span class="tpl-num">TEMA 05</span><span class="tpl-name">Deep Ocean</span><span class="tpl-vibe">Teknolojik · sakin</span></div>
+        <div class="mock">
+            <div class="t-side">
+                <div class="t-brand"><div class="t-dot">✦</div><div class="t-logo">LUX</div></div>
+                <div class="t-item on"><i>⌂</i>Ana Sayfa</div>
+                <div class="t-item"><i>✎</i>Yazı Stilleri</div>
+                <div class="t-item"><i>⚡</i>Semboller</div>
+                <div class="t-item"><i>☺</i>Emojiler</div>
+                <div class="t-item"><i>▤</i>Blog</div>
+                <div class="t-spacer"></div>
+                <div class="t-stat"><b>2.843</b>Toplam kopyalama</div>
+            </div>
+            <div class="t-main">
+                <div class="t-head"><h4>Şekilli Nick Oluşturucu</h4><span class="t-chip">124 stil</span></div>
+                <div class="t-input"><span class="ic">✎</span> Nickinizi yazın…<span class="go">Üret →</span></div>
+                <div class="t-grid">
+                    <div class="t-card"><div class="top"><span class="t-tag">Süslü</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">꧁☬ 𝓛𝓾𝔁 ☬꧂</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Gotik</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Yıldız</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">★ 𝓝𝓲𝓬𝓴 ★</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Çift</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">𝕃𝕦𝕩 ℕ𝕚𝕔𝕜</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="pal"><i style="background:#030B1A"></i><i style="background:#38BDF8"></i><i style="background:#818CF8"></i><span>derin lacivert · buz mavisi · indigo</span></div>
+        <div class="tpl-desc">Temiz teknoloji hissi. Buz mavisi vurgular — en profesyonel ve güven veren koyu palet.</div>
+        <div class="tpl-foot"><span class="tpl-best"><b>En iyi:</b> okunabilirlik + teknoloji algısı</span><button class="tpl-choose" data-name="Deep Ocean">Bu Temayı Seç</button></div>
+    </div>
+
+    <!-- 6. PEARL INDIGO (açık) -->
+    <div class="tpl" style="--bg:#F7F8FC; --surface:#FFFFFF; --border:#E3E6F2; --text:#232946; --muted:#6B7394; --acc:#4F46E5; --acc2:#C9A24B; --btn-text:#FFFFFF; --icon-bg:#EEF0FA; --active-bg:#E8EBFB; --input-bg:#FFFFFF; --chip-bg:rgba(201,162,75,.1); --chip-border:rgba(201,162,75,.4);">
+        <div class="tpl-head"><span class="tpl-num">TEMA 06</span><span class="tpl-name">Pearl Indigo</span><span class="tpl-vibe">Açık · modern SaaS</span></div>
+        <div class="mock">
+            <div class="t-side">
+                <div class="t-brand"><div class="t-dot">✦</div><div class="t-logo">LUX</div></div>
+                <div class="t-item on"><i>⌂</i>Ana Sayfa</div>
+                <div class="t-item"><i>✎</i>Yazı Stilleri</div>
+                <div class="t-item"><i>⚡</i>Semboller</div>
+                <div class="t-item"><i>☺</i>Emojiler</div>
+                <div class="t-item"><i>▤</i>Blog</div>
+                <div class="t-spacer"></div>
+                <div class="t-stat"><b>2.843</b>Toplam kopyalama</div>
+            </div>
+            <div class="t-main">
+                <div class="t-head"><h4>Şekilli Nick Oluşturucu</h4><span class="t-chip">124 stil</span></div>
+                <div class="t-input"><span class="ic">✎</span> Nickinizi yazın…<span class="go">Üret →</span></div>
+                <div class="t-grid">
+                    <div class="t-card"><div class="top"><span class="t-tag">Süslü</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">꧁☬ 𝓛𝓾𝔁 ☬꧂</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Gotik</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">𝕷𝖚𝖝 𝕹𝖎𝖈𝖐</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Yıldız</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">★ 𝓝𝓲𝓬𝓴 ★</span></div>
+                    <div class="t-card"><div class="top"><span class="t-tag">Çift</span><span class="t-copy">Kopyala</span></div><span class="t-nick mk">𝕃𝕦𝕩 ℕ𝕚𝕔𝕜</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="pal"><i style="background:#F7F8FC"></i><i style="background:#4F46E5"></i><i style="background:#C9A24B"></i><span>serin beyaz · indigo · altın</span></div>
+        <div class="tpl-desc">Tek açık seçenek. "İç karartan" sorununu tamamen çözer; indigo + altın ikilisi şık ve ferah.</div>
+        <div class="tpl-foot"><span class="tpl-best"><b>En iyi:</b> ferahlık, uzun süreli okunabilirlik</span><button class="tpl-choose" data-name="Pearl Indigo">Bu Temayı Seç</button></div>
+    </div>
+
+</div>
+
+<div id="toast">Kopyalandı — sohbete yapıştırabilirsin.</div>
+
+<script>
+document.querySelectorAll('.tpl-choose').forEach(b => {
+    b.addEventListener('click', () => {
+        const label = 'Tema: ' + b.dataset.name;
+        navigator.clipboard?.writeText(label).catch(()=>{});
+        const toast = document.getElementById('toast');
+        toast.textContent = `"${label}" kopyalandı — sohbete yapıştırabilirsin.`;
+        toast.classList.add('show');
+        setTimeout(()=>toast.classList.remove('show'), 2500);
+    });
+});
+</script>
+</body>
+</html>
